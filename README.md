@@ -10,7 +10,7 @@ Khi tiếp quản, đọc [Bàn giao](docs/HANDOFF.md) và [Trạng thái tính 
 | --- | --- |
 | Cài bot lần đầu | [Hướng dẫn từng bước: app, quyền, ID, cấu hình và chạy thử](docs/SETUP.md) |
 | Hướng dẫn thành viên | [Tin nhắn có thể ghim và cách làm từng nhiệm vụ](docs/MEMBER-GUIDE.md) |
-| Xem sản phẩm | [Demo 0/3 đến 3/3](docs/demo/README.md) · [Kết quả kiểm thử](docs/QA-2026-11-27.md) |
+| Xem sản phẩm | [Demo 0/3 đến 3/3](docs/demo/README.md) · [Test Case và bằng chứng Lab](docs/DC1-TEST-CASE-2026-11-30.md) |
 | Duyệt phạm vi và phân công | [Hồ sơ bàn giao](docs/HANDOFF.md) |
 | Cấu hình danh sách nhiệm vụ và quyền | [Tính năng và cấu hình](docs/FEATURES.md) |
 | Bật quest có sẵn hoặc thêm lệnh của bot khác | [Cách thêm nhiệm vụ mới](docs/MAINTENANCE.md#thêm-nhiệm-vụ-mới) |

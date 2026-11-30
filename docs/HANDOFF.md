@@ -12,7 +12,7 @@ Khi tiếp quản, đọc [Trạng thái tính năng](FEATURES.md#trạng-thái-
 
 1. Xem bộ thẻ từ 0/3 đến 3/3 và ví dụ tin nhắn riêng. Các ảnh dùng dữ liệu mẫu và mở được từ source đã giải nén. [Demo](demo/README.md)
 2. Tải source, tạo server thử và app Discord riêng, điền token và ID của bản cài rồi chạy bot. Chọn `/checkin` của app vừa tạo, làm một nhiệm vụ và bấm **Xem tiến độ mới**. [Các bước cài từ đầu](SETUP.md)
-3. Đối chiếu hành vi với kết quả kiểm thử. Hai tài khoản đã đạt 3/3 độc lập và giữ tiến độ qua restart ngày 27/11. Ca lệnh tới sát giờ reset có regression riêng trên SQLite local. [Kết quả và giới hạn](QA-2026-11-27.md)
+3. Dùng [bộ Test Case và ảnh Discord](DC1-TEST-CASE-2026-11-30.md) để chạy lại từ `/checkin` đến 3/3 và ghi kết quả nghiệm thu. [Lịch sử kiểm thử hai tài khoản và ca sát giờ reset](QA-2026-11-27.md)
 
 ## Các quyết định cần xác nhận
 

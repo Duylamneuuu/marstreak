@@ -52,6 +52,28 @@ test('Zodiac verifies the initial public /likes invocation without message conte
   }
 });
 
+test('a small Gateway clock difference can credit an assigned quest without changing reset boundaries', t => {
+  const store = openCheckInStore(':memory:');
+  t.after(() => store.close());
+  const kinds = ['voice', 'reaction', quest.kind];
+  const pool = createQuestPool([{ kind: 'voice' }, { kind: 'reaction' }, quest], kinds.join(','));
+  const { day } = store.recordCheckIn(config.guildId, userA, checkInAt, kinds);
+  const packet = invocation(userA);
+  const behind = new Date(+checkInAt + 950);
+  assert.equal(quest.verify(packet, new Date(+checkInAt - 501)), null);
+  assert.deepEqual(pool.completeFromEvent(store, config.guildId, quest.kind, packet, behind), { userId: userA, day });
+  assert.equal(pool.completeFromEvent(store, config.guildId, quest.kind, packet, behind), null);
+
+  const beforeReset = new Date('2026-11-24T16:59:59.800Z');
+  const afterReset = new Date(+beforeReset + 400);
+  store.recordCheckIn(config.guildId, userB, checkInAt, kinds);
+  const nextDayPacket = invocation(userB);
+  nextDayPacket.d.timestamp = afterReset.toISOString();
+  assert.ok(quest.verify(nextDayPacket, beforeReset));
+  assert.equal(pool.completeFromEvent(store, config.guildId, quest.kind, nextDayPacket, beforeReset), null);
+  assert.equal(store.getQuests(config.guildId, userB, day).find(item => item.kind === quest.kind).completed_at, null);
+});
+
 test('external commands stay opt-in and match the exact command and app author', () => {
   assert.deepEqual(createLabCommandQuests({ guildId: 'lab' }), []);
   const channel = config.zodiacLikesChannel;

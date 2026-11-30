@@ -3,6 +3,7 @@ import { ChannelType, InteractionType, MessageFlags, MessageType, PermissionFlag
 
 const snowflake = /^\d{17,20}$/;
 const discordEpoch = 1420070400000n;
+const gatewayClockToleranceMs = 2_000;
 
 function verifyInvocation({ guildId, channelId, appId, authorId = appId, command }, packet, observedAt) {
   // The initial public acknowledgement identifies the call even while it is loading.
@@ -23,7 +24,9 @@ function verifyInvocation({ guildId, channelId, appId, authorId = appId, command
 
   const at = new Date(message.timestamp);
   const startedAt = new Date(Number((BigInt(metadata.id) >> 22n) + discordEpoch));
-  if (!Number.isFinite(+at) || startedAt > at || at > observedAt) return null;
+  // Discord can timestamp a live packet slightly ahead of the bot host.
+  // The pool still checks the original timestamp against the assignment day.
+  if (!Number.isFinite(+at) || startedAt > at || +at > +observedAt + gatewayClockToleranceMs) return null;
   return { userId: user.id, at, startedAt };
 }
 
