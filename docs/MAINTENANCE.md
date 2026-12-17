@@ -21,10 +21,10 @@ Nút **Cách làm nhiệm vụ** trả hướng dẫn riêng, không đọc ho�
 
 ### Bật lệnh đã hỗ trợ
 
-Nếu lệnh có trong [danh sách bot ngoài](FEATURES.md#nhiệm-vụ-từ-bot-khác), người vận hành có thể bật bằng cấu hình. Ví dụ, để thêm **Wheat `/coinflip`** vào bộ mẫu:
+Nếu lệnh có trong [danh sách bot ngoài](FEATURES.md#nhiệm-vụ-từ-bot-khác), người vận hành có thể bật bằng cấu hình. Ví dụ, để thêm **Wheat `/coinflip`** vào cấu hình rút gọn đã tắt các bot ngoài.
 
 1. Cài đúng app Wheat trong server thử. Dùng quyền thành viên thường để chọn lệnh tại kênh đích và thử phản hồi công khai.
-2. Điền ID kênh chữ vào `LAB_WHEAT_COINFLIP_CHANNEL_ID` trong `.env`, rồi thêm `wheat-coinflip`. Với bộ mẫu, dòng cấu hình sẽ là `LAB_QUEST_POOL=voice,reaction,community,wheat-coinflip`.
+2. Điền ID kênh chữ vào `LAB_WHEAT_COINFLIP_CHANNEL_ID` trong `.env`, rồi thêm `wheat-coinflip`. Với bộ ba Voice, Reaction và Community, dòng cấu hình sẽ là `LAB_QUEST_POOL=voice,reaction,community,wheat-coinflip`.
 3. Khởi động lại cùng SQLite. Dùng một tài khoản chưa nhận bộ hôm nay hoặc SQLite thử riêng để xem lượt giao mới. Nếu cần chắc chắn quest mới xuất hiện, cấu hình đúng ba quest khả dụng trong lượt thử riêng đó. Bộ đã giao giữ nguyên trong ngày.
 
 ### Đăng ký lệnh bot chưa hỗ trợ

@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { parseEnv } from 'node:util';
 import { test } from 'node:test';
 import { readConfig } from '../src/config.js';
 
@@ -9,6 +11,21 @@ const env = {
   LAB_QUEST_POOL: 'dyno-roll,zodiac-coinflip,asterie-astromeme',
   LAB_DYNO_ROLL_CHANNEL_ID: room, LAB_ZODIAC_QUEST_CHANNEL_ID: room, LAB_ASTERIE_QUEST_CHANNEL_ID: room,
 };
+
+test('the installation template and missing pool setting enable the same 11 quests', () => {
+  const sample = parseEnv(readFileSync(new URL('../.env.example', import.meta.url), 'utf8'));
+  const settings = {
+    ...env, LAB_QUEST_POOL: undefined, LAB_VOICE_CHANNEL_IDS: room,
+    LAB_WHEAT_TAROT_CHANNEL_ID: room, LAB_WHEAT_COINFLIP_CHANNEL_ID: room, LAB_ZODIAC_LIKES_CHANNEL_ID: room,
+  };
+  const config = readConfig(settings);
+  assert.equal(config.questKinds, sample.LAB_QUEST_POOL);
+  assert.equal(new Set(config.questKinds.split(',')).size, 11);
+  assert.equal(config.threadId, undefined);
+  assert.throws(() => readConfig({ ...settings, LAB_ASTERIE_QUEST_CHANNEL_ID: '' }), /LAB_ASTERIE_QUEST_CHANNEL_ID/);
+  const reduced = readConfig({ ...settings, LAB_QUEST_POOL: 'voice,reaction,wheat-tarot', LAB_ASTERIE_QUEST_CHANNEL_ID: '' });
+  assert.equal(reduced.questKinds, 'voice,reaction,wheat-tarot');
+});
 
 test('external-only pool needs no Voice and retains valid config for disabled quests', () => {
   const config = readConfig({ ...env, LAB_WHEAT_TAROT_CHANNEL_ID: room });

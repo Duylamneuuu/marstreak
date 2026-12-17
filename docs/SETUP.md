@@ -1,6 +1,6 @@
 # Cài MarStreak lần đầu
 
-Hướng dẫn cài từ đầu bằng **source của repo, server Discord thử và ứng dụng mới do người cài quản lý**. Bộ mẫu gồm ba nhiệm vụ **vào Voice, thả emoji và gửi tin trong chủ đề**. Sau khi chạy được bộ mẫu, có thể [bật thêm nhiệm vụ](FEATURES.md) hoặc [chạy trên VPS](VPS.md).
+Mặc định, mỗi thành viên nhận **3 trong 11 nhiệm vụ** gồm Voice, Reaction và 9 lệnh của Wheat, Zodiac, Dyno, AsterieBot. Chọn các nhiệm vụ phù hợp với server trước khi chạy. [Danh sách lệnh và mã cấu hình](FEATURES.md#nhiệm-vụ-từ-bot-khác) · [Chạy trên VPS](VPS.md)
 
 ## 1. Chuẩn bị
 
@@ -28,17 +28,17 @@ Mở **User Settings** bằng nút bánh răng cạnh avatar Discord. Trong mụ
 | Kênh chữ để gọi `/checkin` và `/quests` | View Channel | View Channel, Use Application Commands |
 | Một phòng Voice thông thường | View Channel | View Channel, Connect |
 | Một kênh chữ có ít nhất một tin để thả emoji | View Channel | View Channel, Read Message History, Add Reactions |
-| Một thread công khai đang mở trong kênh chữ | View Channel ở kênh chứa thread | View Channel, Send Messages in Threads |
+| Kênh lệnh bot ngoài | View Channel | View Channel, Use Application Commands và quyền gọi lệnh tương ứng |
 
-Có thể dùng một kênh chữ cho cả lệnh và Reaction. Gửi một tin mẫu để thả emoji, rồi chọn **⋯ → Create Thread** trên tin để tạo chủ đề **công khai**, đang mở và không khóa. Sử dụng một phòng Voice thông thường. [Cách tạo thread](https://support.discord.com/hc/en-us/articles/4403205878423-Threads-FAQ)
+Kiểm tra từng lệnh trong kênh dự kiến bằng tài khoản thành viên. Chọn đúng ứng dụng và kiểm tra phản hồi công khai. Nếu thiếu ứng dụng hoặc lệnh, xóa các mã tương ứng ở bước 4. Có thể dùng chung một kênh chữ cho nhiều lệnh.
 
 | Chép ID bằng menu chuột phải | Biến tương ứng |
 | --- | --- |
 | **Copy Server ID** trên biểu tượng server thử | `DISCORD_GUILD_ID` |
 | **Copy Channel ID** trên phòng Voice | `LAB_VOICE_CHANNEL_IDS` |
-| **Copy Channel ID** trên chính thread dưới kênh chữ | `LAB_COMMUNITY_THREAD_ID` |
+| **Copy Channel ID** trên từng kênh lệnh | [Sáu biến kênh bot ngoài](FEATURES.md#nhiệm-vụ-từ-bot-khác) |
 
-ID là chuỗi chữ số. Với biến Community, lấy ID của thread trong danh sách kênh. Bộ mẫu Reaction tự chọn dùng sự kiện thả emoji mới. Quyền cho Reaction chỉ định và Poll nằm trong [bảng tính năng](FEATURES.md).
+Sao chép ID dưới dạng chuỗi chữ số. Nếu nhiều nhóm lệnh chạy chung kênh, điền cùng ID vào từng biến tương ứng.
 
 ## 4. Cài source và điền cấu hình
 
@@ -73,7 +73,7 @@ notepad .env
 cp .env.example .env
 ```
 
-Mở `.env`, thay năm giá trị viết hoa trong mẫu dưới bằng token và bốn ID vừa lấy. Giữ nguyên các giá trị còn lại cho lần chạy đầu; các biến bot ngoài và Poll trong tệp mẫu để trống.
+Mở `.env`, điền token, ID ứng dụng, ID server và các đích đang bật. Giữ dòng `LAB_QUEST_POOL` từ tệp mẫu để dùng đủ 11 nhiệm vụ. Muốn tắt một nhiệm vụ, xóa mã đó cùng dấu phẩy liền kề. Ví dụ, nếu thiếu Dyno, bỏ `dyno-roll` và để trống `LAB_DYNO_ROLL_CHANNEL_ID`. Chỉ để trống biến kênh dùng chung khi đã tắt mọi lệnh dùng biến đó. Thiếu ID bắt buộc sẽ khiến bot dừng khi khởi động.
 
 ```dotenv
 DISCORD_TOKEN=TOKEN_CUA_UNG_DUNG
@@ -85,11 +85,18 @@ QUEST_COMPLETION_DM=false
 LAB_VOICE_CHANNEL_IDS=ID_PHONG_VOICE
 LAB_VOICE_SECONDS=120
 LAB_REACTION_MODE=any
-LAB_COMMUNITY_THREAD_ID=ID_THREAD_CONG_KHAI
-LAB_QUEST_POOL=voice,reaction,community
+LAB_WHEAT_TAROT_CHANNEL_ID=ID_KENH_LENH
+LAB_WHEAT_COINFLIP_CHANNEL_ID=ID_KENH_LENH
+LAB_ZODIAC_LIKES_CHANNEL_ID=ID_KENH_LENH
+LAB_ZODIAC_QUEST_CHANNEL_ID=ID_KENH_LENH
+LAB_DYNO_ROLL_CHANNEL_ID=ID_KENH_LENH
+LAB_ASTERIE_QUEST_CHANNEL_ID=ID_KENH_LENH
+LAB_QUEST_POOL=voice,reaction,wheat-tarot,wheat-coinflip,zodiac-likes,zodiac-compatibility,zodiac-crystal,zodiac-coinflip,dyno-roll,asterie-astrology,asterie-astromeme
 ```
 
-Token và `.env` chỉ lưu ở môi trường vận hành, không đưa lên repo hoặc gửi trong ảnh chụp. SQLite được tạo tự động khi bot chạy. Mẫu dùng giờ làm mới **00:00 Việt Nam**, Voice **120 giây**, và đúng ba loại nhiệm vụ; mỗi ngày vẫn là ba loại này, thứ tự có thể khác. Tên biến `LAB_...` được giữ nguyên khi dùng ở server khác.
+Giữ token và `.env` riêng trên máy chạy bot. SQLite được tạo tự động. Giờ làm mới là **00:00 Việt Nam**. Khi nâng cấp, kiểm tra dòng `LAB_QUEST_POOL` hiện có vì nó được ưu tiên hơn mặc định. Nếu trước đây chưa khai báo dòng này, hãy chọn danh sách trước khi chạy bản mới.
+
+**Thử riêng khi chưa có bot ngoài** — đặt `LAB_QUEST_POOL=voice,reaction,community` và điền `LAB_COMMUNITY_THREAD_ID` bằng ID của một thread công khai đang mở. Bot cần thấy kênh cha và thành viên cần quyền gửi tin trong thread.
 
 ## 5. Bật bot và thử như một thành viên
 
@@ -102,7 +109,7 @@ npm start
 Chờ dòng **MarStreak sẵn sàng. Đã kiểm tra ID/quyền và đăng ký /checkin, /quests.** Giữ terminal mở. Bot tự đăng ký hai lệnh vào server có ID trong `.env`.
 
 1. Trong kênh chữ của server vừa cài bot, gõ `/checkin` và chọn lệnh có tên ứng dụng đã đặt ở bước 2. Với tài khoản và database mới, bot gửi thẻ điểm danh **streak 1**, rồi bảng **0/3** ngay bên dưới. Hai phản hồi chỉ người gọi thấy.
-2. Sau khi nhận bảng, vào phòng Voice được chỉ ra đủ hai phút, thả một emoji mới vào tin trong kênh bot nhìn thấy, rồi gửi một tin trong thread được dẫn. Làm theo thứ tự bất kỳ. Bộ mẫu không bắt buộc một emoji cụ thể.
+2. Làm theo ba dòng được giao. Với lệnh ngoài, chọn đúng kênh, ứng dụng và lệnh rồi nhấn gửi. Với Voice, ở đủ thời gian yêu cầu. Với Reaction, thả emoji mới vào tin bot thấy.
 3. Bấm **Xem tiến độ mới** hoặc gọi `/quests` để thấy từng nhiệm vụ được đánh dấu đến **3/3**. Bảng đã mở không tự cập nhật. Mặc định bot giữ im lặng khi ghi nhận quest. Để gửi một tin riêng khi đạt **3/3**, đặt `QUEST_COMPLETION_DM=true` rồi khởi động lại bot.
 4. Bấm **Cách làm nhiệm vụ** để mở hướng dẫn riêng ngay trong Discord. Nút này chỉ giải thích cách làm; kiểm tra rằng bấm nút không thay đổi điểm danh hoặc tiến độ.
 
@@ -135,7 +142,7 @@ npm run backup
 
 Chờ dòng **Backup SQLite hợp lệ** và giữ tệp ở đường dẫn được in. Script dùng API sao lưu SQLite và kiểm tra bản sao, có thể chạy khi bot còn hoạt động. Với đường dẫn mẫu, backup nằm dưới `data/backups/`. Trước khi cập nhật source, sao lưu, ghi phiên bản đang chạy và giữ cấu hình; [quy trình khôi phục, nâng cấp và quay lui](VPS.md#5-sao-lưu-khôi-phục-và-nâng-cấp) nêu các bước tiếp theo.
 
-Để thêm Wheat, Zodiac, Dyno, Asterie hoặc Poll, xem [FEATURES](FEATURES.md): cài bot nguồn nếu cần, điền kênh và thêm mã tương ứng vào `LAB_QUEST_POOL`, rồi khởi động lại. Giữ ít nhất ba loại khả dụng với role thành viên. Khi dừng giao một loại, giữ cấu hình đích cũ đến hết ngày để người đã nhận làm nốt. Đổi đích hoặc luật sau giờ làm mới. Cách sửa lời, ảnh và logic nằm ở [MAINTENANCE](MAINTENANCE.md).
+Để bật lại lệnh đã tắt hoặc thêm Poll, xem [FEATURES](FEATURES.md): cài bot nguồn nếu cần, điền kênh và thêm mã tương ứng vào `LAB_QUEST_POOL`, rồi khởi động lại. Giữ ít nhất ba loại khả dụng với role thành viên. Khi dừng giao một loại, giữ cấu hình đích cũ đến hết ngày để người đã nhận làm nốt. Đổi đích hoặc luật sau giờ làm mới. Cách sửa lời, ảnh và logic nằm ở [MAINTENANCE](MAINTENANCE.md).
 
 ## Nếu chưa chạy được
 

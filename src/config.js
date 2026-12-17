@@ -7,13 +7,18 @@ import { commandQuestChannels } from './integrations/lab-command-quests.js';
 
 const snowflake = /^\d{17,20}$/;
 
+const defaultPool = [
+  'voice', 'reaction',
+  ...commandQuestChannels.flatMap(([, , kinds]) => kinds),
+].join(',');
+
 export function readConfig(env = process.env, warn = console.warn) {
   const token = env.DISCORD_TOKEN?.trim();
   const appId = env.DISCORD_APPLICATION_ID?.trim();
   const guildId = env.DISCORD_GUILD_ID?.trim();
   const resetTime = env.CHECKIN_RESET_TIME ?? '00:00';
   const completionDm = env.QUEST_COMPLETION_DM?.trim().toLowerCase() || 'false';
-  const questKinds = env.LAB_QUEST_POOL;
+  const questKinds = env.LAB_QUEST_POOL ?? defaultPool;
   const enabled = enabledQuestKinds(questKinds);
   if (!token) throw new Error('Điền DISCORD_TOKEN trong .env.');
   if (!snowflake.test(appId ?? '')) throw new Error('DISCORD_APPLICATION_ID không hợp lệ.');

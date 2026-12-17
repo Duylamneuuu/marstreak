@@ -9,10 +9,10 @@ Trạng thái dưới đây áp dụng cho bản cài từ [`.env.example`](../.
 | Tính năng | Mặc định | Mở hoặc đổi khi cần |
 | --- | --- | --- |
 | Điểm danh, chuỗi ngày và bảng quest | Hoạt động sau khi cài bot. | Thành viên dùng `/checkin`, `/quests`, **Xem tiến độ mới** và **Cách làm nhiệm vụ**. |
-| Voice, Reaction và Community | Nằm trong bộ ba mẫu. Reaction thu nhận emoji mới trên tin bot thấy. Community dùng một thread công khai được chỉ định. | Cấu hình phòng Voice và thread. Có thể giới hạn Reaction vào một tin và emoji cụ thể hoặc tạm ngừng giao Community. [Cấu hình](#cấu-hình-voice-reaction-community-và-poll) |
+| Voice và Reaction | Bật cả hai. Community tắt sẵn và cần một thread công khai nếu bật. | Điền ID phòng Voice. Có thể giới hạn Reaction vào một tin và emoji cụ thể hoặc tạm ngừng giao Community. [Cấu hình](#cấu-hình-voice-reaction-community-và-poll) |
 | DM hoàn thành | Tắt. Bot lưu tiến độ và thành viên tự mở lại bảng để xem. | `QUEST_COMPLETION_DM=true` gửi một tin riêng tại 3/3 cho người hoàn thành. Khởi động lại để áp dụng. |
 | Poll Discord | Có mã, nằm ngoài danh sách mẫu. | Cần bài Poll còn nhận phiếu, link và giờ đóng. Thêm `poll` sau khi thử quyền ở kênh đích. [Cấu hình](#cấu-hình-voice-reaction-community-và-poll) |
-| Wheat, Zodiac, Dyno và AsterieBot | Có 9 quest đã cấu hình được, nằm ngoài danh sách mẫu. | Cài đúng app, thử lệnh có phản hồi công khai, điền ID kênh và thêm từng mã đã xác minh vào danh sách giao. [Danh sách lệnh](#nhiệm-vụ-từ-bot-khác) · [Cách thêm quest mới](MAINTENANCE.md#thêm-nhiệm-vụ-mới) |
+| Wheat, Zodiac, Dyno và AsterieBot | Bật sẵn 9 lệnh. | Cài đúng app, thử lệnh có phản hồi công khai, điền ID kênh và xóa các mã chưa dùng. [Danh sách lệnh](#nhiệm-vụ-từ-bot-khác) · [Cách thêm quest mới](MAINTENANCE.md#thêm-nhiệm-vụ-mới) |
 | `/rank` của Mar Wuỷ | Có mã dự phòng, chưa đăng ký vào danh sách quest. | Cần thẻ hạng công khai và cách xác minh thẻ thuộc người gọi. Hiện chưa có cấu hình để bật Rank. [Kết quả khảo sát](QA-2026-11-26.md#xem-hạng-với-mar-wuỷ) · [Mã nguồn](../src/integrations/marwuy-rank.js) |
 
 ## Quyền và dữ liệu dùng để tính quest
@@ -29,7 +29,7 @@ Phản hồi chỉ người dùng thấy hoặc qua DM của bot nguồn nằm n
 | --- | --- |
 | `DISCORD_TOKEN`, `DISCORD_APPLICATION_ID` | Token và Application ID của cùng một bot Discord. |
 | `DISCORD_GUILD_ID` | ID server đã cài app. |
-| `LAB_QUEST_POOL` | Mã quest cách nhau bằng dấu phẩy. Mẫu dùng `voice,reaction,community` để demo trên một server riêng. |
+| `LAB_QUEST_POOL` | Mã quest cách nhau bằng dấu phẩy. Mặc định 11 mã. Giữ ít nhất ba mã và khởi động lại sau khi sửa. |
 | `LAB_VOICE_CHANNEL_IDS`, `LAB_VOICE_SECONDS` | ID các phòng Voice cách nhau bằng dấu phẩy và số giây bắt buộc. Mẫu để 120 giây. |
 | `CHECKIN_RESET_TIME`, `CHECKIN_DB_PATH` | Giờ làm mới theo giờ Việt Nam và vị trí SQLite. Mẫu để `00:00` và `data/checkins.sqlite`. |
 | `QUEST_COMPLETION_DM` | Mặc định `false`. Đặt `true` để gửi một tin riêng cho thành viên ngay khi hoàn thành cả ba nhiệm vụ trong ngày. Khởi động lại bot sau khi đổi. |

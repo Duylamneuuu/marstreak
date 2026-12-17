@@ -21,7 +21,7 @@ Khi tiếp quản, đọc [Bàn giao](docs/HANDOFF.md) và [Trạng thái tính 
 
 Tải source bằng **Code → Download ZIP** hoặc Git. Tạo **server thử và ứng dụng Discord riêng**, rồi điền token và bốn ID của môi trường đó. Mỗi bản cài tạo SQLite khi chạy lần đầu. Làm theo [hướng dẫn cài từng bước](docs/SETUP.md).
 
-Bộ mẫu dùng **Voice 120 giây, thả emoji và gửi tin trong thread**. Quy trình chạy thử với chính ứng dụng MarStreak vừa tạo và để **Message Content Intent tắt**. [Cấu hình mẫu và các tính năng tùy chọn](docs/FEATURES.md#trạng-thái-tính-năng)
+Mặc định giao **3 trong 11 nhiệm vụ** gồm Voice, Reaction và 9 lệnh của Wheat, Zodiac, Dyno, AsterieBot. Trong `LAB_QUEST_POOL`, xóa mã chưa dùng và giữ ít nhất ba nhiệm vụ khả dụng. Điền ID kênh cho từng nhóm lệnh còn bật. Các bản cài đã có danh sách riêng tiếp tục dùng danh sách đó. [Cấu hình mẫu và các tính năng tùy chọn](docs/FEATURES.md#trạng-thái-tính-năng)
 
 Khi bot báo **MarStreak sẵn sàng**, `/checkin` gửi thẻ điểm danh và bảng ba nhiệm vụ ngay sau đó. Dùng [hướng dẫn thành viên](docs/MEMBER-GUIDE.md) để thử hoặc sao chép phần tin nhắn ghim vào kênh giới thiệu. Chạy một tiến trình cho mỗi ứng dụng và tệp SQLite; xem [Windows](DEMO-KIT/README.md) hoặc [VPS](docs/VPS.md) cho cách vận hành.
 
