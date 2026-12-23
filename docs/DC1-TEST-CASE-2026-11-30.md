@@ -17,6 +17,12 @@ Kiểm thử nội bộ ngày 30/11/2026 trên Discord Lab bằng tài khoản t
 | LAB-09 | Đúng lệnh của Wheat và hoàn thành ngày | Voice và Reaction đã xong | Chọn `/coinflip` của Wheat trong kênh hướng dẫn. Bấm **Xem tiến độ mới** | Wheat được tính, bảng hiện 3/3 và thẻ hoàn thành | Wheat phản hồi công khai. Bản bàn giao tự đánh dấu Wheat và hiện 3/3 | PASS | [Hoàn thành 3/3](qa-evidence/2026-11-30/10-hoan-thanh-3-3.jpg) |
 | LAB-10 | Điểm danh lặp và xem lại | Đã đạt 3/3 trong ngày | Gọi lại `/checkin`, sau đó mở tiến độ | Streak và bộ nhiệm vụ giữ nguyên | Bot báo đã điểm danh, streak vẫn 1 và bảng vẫn 3/3 | PASS | [Điểm danh lặp](qa-evidence/2026-11-30/11-diem-danh-lap.jpg) |
 
+## Chuỗi điểm danh
+
+Điểm danh liên tiếp đến ngày thứ hai và thứ ba. Bot hiển thị lần lượt **2 ngày liên tiếp** và **3 ngày liên tiếp**. Đạt.
+
+![Chuỗi điểm danh 2 và 3 ngày trên Discord Lab](qa-evidence/streak-replay.jpg)
+
 ## Kiểm thử tự động trên máy phát triển
 
 | Mã | Chức năng | Điều kiện | Bước thực hiện | Kết quả mong đợi | Kết quả thực tế | Trạng thái | Bằng chứng |
