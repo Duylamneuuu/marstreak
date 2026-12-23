@@ -19,9 +19,9 @@ Kiểm thử nội bộ ngày 30/11/2026 trên Discord Lab bằng tài khoản t
 
 ## Chuỗi điểm danh
 
-Điểm danh liên tiếp đến ngày thứ hai và thứ ba. Bot hiển thị lần lượt **2 ngày liên tiếp** và **3 ngày liên tiếp**. Đạt.
+Với hai ngày điểm danh đã tạo sẵn trên Lab, gọi `/checkin` tăng chuỗi lên **3 ngày liên tiếp**. Đạt.
 
-![Chuỗi điểm danh 2 và 3 ngày trên Discord Lab](qa-evidence/streak-replay.jpg)
+![Phản hồi riêng của bot khi điểm danh ngày thứ ba](qa-evidence/streak-checkin.jpg)
 
 ## Kiểm thử tự động trên máy phát triển
 
