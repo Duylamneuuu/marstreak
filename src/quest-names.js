@@ -1,4 +1,7 @@
 export const questNames = {
+  chat: { name: 'Góp chuyện', shortLabel: 'GÓP CHUYỆN' },
+  reply: { name: 'Trả lời một bạn', shortLabel: 'TRẢ LỜI MỘT BẠN' },
+  forum: { name: 'Thả emoji vào bài viết', shortLabel: 'GHÉ DIỄN ĐÀN' },
   'voice': { name: 'Vào phòng Voice', shortLabel: 'VÀO VOICE' },
   'reaction': { name: 'Thả emoji' },
   'community': { name: 'Gửi tin trong chủ đề', shortLabel: 'GỬI TIN CHỦ ĐỀ' },

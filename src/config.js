@@ -8,7 +8,7 @@ import { commandQuestChannels } from './integrations/lab-command-quests.js';
 const snowflake = /^\d{17,20}$/;
 
 const defaultPool = [
-  'voice', 'reaction',
+  'voice', 'reaction', 'chat', 'reply',
   ...commandQuestChannels.flatMap(([, , kinds]) => kinds),
 ].join(',');
 
@@ -18,7 +18,7 @@ export function readConfig(env = process.env, warn = console.warn) {
   const guildId = env.DISCORD_GUILD_ID?.trim();
   const resetTime = env.CHECKIN_RESET_TIME ?? '00:00';
   const completionDm = env.QUEST_COMPLETION_DM?.trim().toLowerCase() || 'false';
-  const questKinds = env.LAB_QUEST_POOL ?? defaultPool;
+  const questKinds = env.LAB_QUEST_POOL ?? (env.LAB_CHAT_CHANNEL_ID?.trim() ? defaultPool : defaultPool.replace('chat,reply,', ''));
   const enabled = enabledQuestKinds(questKinds);
   if (!token) throw new Error('Điền DISCORD_TOKEN trong .env.');
   if (!snowflake.test(appId ?? '')) throw new Error('DISCORD_APPLICATION_ID không hợp lệ.');
@@ -72,6 +72,8 @@ export function readConfig(env = process.env, warn = console.warn) {
 
   return {
     token, appId, guildId, resetTime, questKinds, ...voice, ...reaction,
+    chatId: questSetting(['chat','reply'], required => required || env.LAB_CHAT_CHANNEL_ID?.trim() ? id('LAB_CHAT_CHANNEL_ID') : undefined),
+    forumId: questSetting(['forum'], required => required || env.LAB_FORUM_CHANNEL_ID?.trim() ? id('LAB_FORUM_CHANNEL_ID') : undefined),
     completionDm: completionDm === 'true',
     databasePath: resolve(env.CHECKIN_DB_PATH || 'data/checkins.sqlite'),
     threadId: questSetting(['community'], required =>

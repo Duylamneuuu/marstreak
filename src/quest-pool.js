@@ -1,3 +1,23 @@
+import { randomInt } from 'node:crypto';
+
+// Pick at most one option per activity before SQLite draws three groups.
+export function groupChoices(kinds, external) {
+  const groups = new Map();
+  for (const kind of new Set(kinds)) {
+    const key = external(kind) ? 'commands' : ['chat','reply'].includes(kind) ? 'chat'
+      : ['reaction','forum'].includes(kind) ? 'reaction' : kind;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(kind);
+  }
+  return [...groups].map(([key, options]) => {
+    if (key === 'commands') {
+      const simple = options.filter(k => ['wheat-tarot','wheat-coinflip','dyno-roll','zodiac-coinflip'].includes(k));
+      if (simple.length && randomInt(4) !== 0) options = simple;
+    }
+    return options[randomInt(options.length)];
+  });
+}
+
 export const dailyQuestCount = 3;
 export const defaultQuestKinds = ['voice', 'reaction', 'community'];
 
@@ -16,6 +36,11 @@ export function createQuestPool(definitions, configuredKinds) {
   if (enabled.length < dailyQuestCount) throw new Error('LAB_QUEST_POOL cần ít nhất 3 quest.');
 
   return {
+    choices(context) {
+      // Old bot-only demos have no native activities. Keep their explicit legacy pool usable.
+      if (enabled.every(kind => quests.get(kind).sourceBotId)) return this.eligibleKinds(context);
+      return groupChoices(this.eligibleKinds(context), kind => quests.get(kind).sourceBotId);
+    },
     eligibleKinds(context) {
       return enabled.filter(kind => quests.get(kind).eligible(context));
     },

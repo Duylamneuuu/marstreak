@@ -1,5 +1,7 @@
 # MarStreak · Điểm danh và làm nhiệm vụ mỗi ngày
 
+[Hướng dẫn từng nhiệm vụ và cách xem chuỗi bằng `/streak`](DAILY-POOL.md)
+
 ## Tin nhắn có thể ghim trên Discord
 
 Sao chép phần dưới để ghim trong server. Nếu ứng dụng có tên hiển thị khác, thay “MarStreak” trong tin nhắn bằng đúng tên đó để thành viên dễ chọn lệnh.

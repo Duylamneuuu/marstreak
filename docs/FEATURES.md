@@ -4,11 +4,15 @@ Mỗi ngày, MarStreak rút ba loại nhiệm vụ khác nhau từ `LAB_QUEST_PO
 
 ## Trạng thái tính năng
 
+Xem [cách chọn ba nhóm nhiệm vụ](DAILY-POOL.md). Chat và Reply thuộc cùng nhóm. Reaction và Forum thuộc cùng nhóm. Các lệnh bot ngoài dùng chung một nhóm trong cấu hình mẫu.
+
 Trạng thái dưới đây áp dụng cho bản cài từ [`.env.example`](../.env.example). Người vận hành đối chiếu cấu hình trên máy đích để biết phiên bản đang giao việc gì.
 
 | Tính năng | Mặc định | Mở hoặc đổi khi cần |
 | --- | --- | --- |
-| Điểm danh, chuỗi ngày và bảng quest | Hoạt động sau khi cài bot. | Thành viên dùng `/checkin`, `/quests`, **Xem tiến độ mới** và **Cách làm nhiệm vụ**. |
+| Điểm danh, chuỗi ngày và bảng quest | Hoạt động sau khi cài bot. | Dùng `/checkin` để điểm danh, `/quests` để xem tiến độ, `/streak` hoặc **Xem chuỗi** để xem lịch 7 ngày. |
+| Góp chuyện và Trả lời | Bật trong mẫu. | Điền `LAB_CHAT_CHANNEL_ID`. Reply phải trả lời tin của một người khác trong kênh đó. |
+| Diễn đàn | Tắt trong mẫu. | Thêm `forum`, điền `LAB_FORUM_CHANNEL_ID`. Chỉ tính emoji mới trên tin đầu của bài đang mở. |
 | Voice và Reaction | Bật cả hai. Community tắt sẵn và cần một thread công khai nếu bật. | Điền ID phòng Voice. Có thể giới hạn Reaction vào một tin và emoji cụ thể hoặc tạm ngừng giao Community. [Cấu hình](#cấu-hình-voice-reaction-community-và-poll) |
 | DM hoàn thành | Tắt. Bot lưu tiến độ và thành viên tự mở lại bảng để xem. | `QUEST_COMPLETION_DM=true` gửi một tin riêng tại 3/3 cho người hoàn thành. Khởi động lại để áp dụng. |
 | Poll Discord | Có mã, nằm ngoài danh sách mẫu. | Cần bài Poll còn nhận phiếu, link và giờ đóng. Thêm `poll` sau khi thử quyền ở kênh đích. [Cấu hình](#cấu-hình-voice-reaction-community-và-poll) |
@@ -29,7 +33,7 @@ Phản hồi chỉ người dùng thấy hoặc qua DM của bot nguồn nằm n
 | --- | --- |
 | `DISCORD_TOKEN`, `DISCORD_APPLICATION_ID` | Token và Application ID của cùng một bot Discord. |
 | `DISCORD_GUILD_ID` | ID server đã cài app. |
-| `LAB_QUEST_POOL` | Mã quest cách nhau bằng dấu phẩy. Mặc định 11 mã. Giữ ít nhất ba mã và khởi động lại sau khi sửa. |
+| `LAB_QUEST_POOL` | Mã quest cách nhau bằng dấu phẩy. Mẫu có 13 mã. Giữ tối thiểu ba nhóm khả dụng rồi khởi động lại. |
 | `LAB_VOICE_CHANNEL_IDS`, `LAB_VOICE_SECONDS` | ID các phòng Voice cách nhau bằng dấu phẩy và số giây bắt buộc. Mẫu để 120 giây. |
 | `CHECKIN_RESET_TIME`, `CHECKIN_DB_PATH` | Giờ làm mới theo giờ Việt Nam và vị trí SQLite. Mẫu để `00:00` và `data/checkins.sqlite`. |
 | `QUEST_COMPLETION_DM` | Mặc định `false`. Đặt `true` để gửi một tin riêng cho thành viên ngay khi hoàn thành cả ba nhiệm vụ trong ngày. Khởi động lại bot sau khi đổi. |

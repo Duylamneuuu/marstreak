@@ -1,5 +1,7 @@
 # MarStreak · DC1
 
+[Hướng dẫn từng nhiệm vụ và cách xem chuỗi bằng `/streak`](docs/DAILY-POOL.md)
+
 MarStreak giúp thành viên MarWuy điểm danh và tham gia hoạt động trên Discord. `/checkin` ghi ngày điểm danh, tính chuỗi ngày liên tiếp và giao ba nhiệm vụ. `/quests` mở lại hướng dẫn và tiến độ của người gọi. Mặc định bot ghi tiến độ im lặng. Người vận hành có thể bật một tin riêng khi thành viên đạt 3/3.
 
 Chuỗi chỉ phụ thuộc các ngày điểm danh liên tiếp. Điểm danh được tính riêng; tiến độ **0/3–3/3** chỉ tính ba nhiệm vụ được giao. Thành viên vẫn giữ chuỗi nếu điểm danh mỗi ngày, dù chưa hoàn thành đủ ba nhiệm vụ.
@@ -21,7 +23,7 @@ Khi tiếp quản, đọc [Bàn giao](docs/HANDOFF.md) và [Trạng thái tính 
 
 Tải source bằng **Code → Download ZIP** hoặc Git. Tạo **server thử và ứng dụng Discord riêng**, rồi điền token và bốn ID của môi trường đó. Mỗi bản cài tạo SQLite khi chạy lần đầu. Làm theo [hướng dẫn cài từng bước](docs/SETUP.md).
 
-Mặc định giao **3 trong 11 nhiệm vụ** gồm Voice, Reaction và 9 lệnh của Wheat, Zodiac, Dyno, AsterieBot. Trong `LAB_QUEST_POOL`, xóa mã chưa dùng và giữ ít nhất ba nhiệm vụ khả dụng. Điền ID kênh cho từng nhóm lệnh còn bật. Các bản cài đã có danh sách riêng tiếp tục dùng danh sách đó. [Cấu hình mẫu và các tính năng tùy chọn](docs/FEATURES.md#trạng-thái-tính-năng)
+Mặc định giao **3 trong 13 nhiệm vụ** gồm Voice, Reaction, Góp chuyện, Trả lời và 9 lệnh của Wheat, Zodiac, Dyno, AsterieBot. Trong `LAB_QUEST_POOL`, xóa mã chưa dùng và giữ ít nhất ba nhóm khả dụng. Điền ID kênh cho từng nhóm lệnh còn bật. Các bản cài đã có danh sách riêng tiếp tục dùng danh sách đó. [Cấu hình mẫu và các tính năng tùy chọn](docs/FEATURES.md#trạng-thái-tính-năng)
 
 Khi bot báo **MarStreak sẵn sàng**, `/checkin` gửi thẻ điểm danh và bảng ba nhiệm vụ ngay sau đó. Dùng [hướng dẫn thành viên](docs/MEMBER-GUIDE.md) để thử hoặc sao chép phần tin nhắn ghim vào kênh giới thiệu. Chạy một tiến trình cho mỗi ứng dụng và tệp SQLite; xem [Windows](DEMO-KIT/README.md) hoặc [VPS](docs/VPS.md) cho cách vận hành.
 

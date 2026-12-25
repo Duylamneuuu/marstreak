@@ -1,3 +1,4 @@
+import { streakReply } from './streak.js';
 import { MessageFlags } from 'discord.js';
 import { makeCheckInReply } from './checkin-reply.js';
 import { makeQuestBoard, makeQuestHelp, questHelpId, questRefreshId } from './quest-reply.js';
@@ -19,6 +20,17 @@ export function createDailyInteractionHandler({
     }
     const refresh = interaction.isButton() && interaction.customId === questRefreshId;
     const command = interaction.isChatInputCommand() && interaction.commandName;
+    if (command === 'streak' || (interaction.isButton() && interaction.customId === 'dc1:streak')) {
+      await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+      const status = store.getStreak(config.guildId, interaction.user.id);
+      const reply = await streakReply(status, config.resetTime);
+      try {
+        return await interaction.editReply(reply);
+      } catch (error) {
+        if (!reply.files || ![50013, 40005].includes(error.code)) throw error;
+        return await interaction.editReply({ content: reply.content });
+      }
+    }
     if (!refresh && command !== 'checkin' && command !== 'quests') return;
 
     const accepted = isOnline();
@@ -63,7 +75,7 @@ export function createDailyInteractionHandler({
       const grantTime = new Date();
       if (store.currentDay(grantTime) !== day) return await interaction.editReply(resetReply());
       if (context) context.at = grantTime;
-      const eligible = needsTargets ? pool.eligibleKinds(context) : [];
+      const eligible = needsTargets ? (pool.choices?.(context) ?? pool.eligibleKinds(context)) : [];
       const quests = store.questsAfterCheckIn(guildId, userId, grantTime, eligible, () => new Date());
       if (day !== store.currentDay()) return await interaction.editReply(resetReply());
       const board = await makeQuestBoard(quests, {

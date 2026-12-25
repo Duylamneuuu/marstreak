@@ -12,15 +12,16 @@ const env = {
   LAB_DYNO_ROLL_CHANNEL_ID: room, LAB_ZODIAC_QUEST_CHANNEL_ID: room, LAB_ASTERIE_QUEST_CHANNEL_ID: room,
 };
 
-test('the installation template and missing pool setting enable the same 11 quests', () => {
+test('template adds two chat quests when a chat channel is available', () => {
   const sample = parseEnv(readFileSync(new URL('../.env.example', import.meta.url), 'utf8'));
   const settings = {
-    ...env, LAB_QUEST_POOL: undefined, LAB_VOICE_CHANNEL_IDS: room,
+    ...env, LAB_QUEST_POOL: undefined, LAB_VOICE_CHANNEL_IDS: room, LAB_CHAT_CHANNEL_ID: room,
     LAB_WHEAT_TAROT_CHANNEL_ID: room, LAB_WHEAT_COINFLIP_CHANNEL_ID: room, LAB_ZODIAC_LIKES_CHANNEL_ID: room,
   };
   const config = readConfig(settings);
   assert.equal(config.questKinds, sample.LAB_QUEST_POOL);
-  assert.equal(new Set(config.questKinds.split(',')).size, 11);
+  assert.equal(new Set(config.questKinds.split(',')).size, 13);
+  assert.equal(readConfig({...settings, LAB_CHAT_CHANNEL_ID:''}).questKinds.split(',').length,11);
   assert.equal(config.threadId, undefined);
   assert.throws(() => readConfig({ ...settings, LAB_ASTERIE_QUEST_CHANNEL_ID: '' }), /LAB_ASTERIE_QUEST_CHANNEL_ID/);
   const reduced = readConfig({ ...settings, LAB_QUEST_POOL: 'voice,reaction,wheat-tarot', LAB_ASTERIE_QUEST_CHANNEL_ID: '' });

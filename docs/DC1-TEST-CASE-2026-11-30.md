@@ -34,6 +34,20 @@ Các ảnh ghi lại lượt kiểm thử đầu tiên, trong đó bảng giữ 
 
 Ca qua giờ reset được kiểm thử tự động. Các loại nhiệm vụ khác, chế độ DM khi đạt 3/3 và thao tác trên môi trường triển khai chưa được thử lại trong phiên này. [Kết quả Lab hai tài khoản ngày 27/11](QA-2026-11-27.md)
 
+## Kiểm thử bổ sung ngày 25/12/2026
+
+Bản bàn giao giữ Forum tắt. LAB-14 nằm ngoài phạm vi nghiệm thu. Bộ kiểm thử tự động của MarStreak đạt 67/67 trên máy phát triển.
+
+Các lượt Lab dưới đây dùng một tài khoản thành viên. Kết quả được ghi lại theo thao tác trong Discord. Ảnh minh họa bốn ngày trong tài liệu không dùng làm bằng chứng cho lượt này.
+
+| Mã | Chức năng | Điều kiện | Bước thực hiện | Mong đợi | Thực tế | Trạng thái | Bằng chứng |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| LAB-11 | Xem chuỗi | Chưa điểm danh | Gọi `/streak`, điểm danh rồi bấm **Xem chuỗi** | Xem không tăng chuỗi | 0 → 1, vẫn 1 sau 3/3 | PASS | Discord 18:19–18:24 |
+| LAB-12 | Reply, Tarot, Reaction | Nhận đúng ba việc | Trả lời thành viên khác, gọi Wheat, xem bảng rồi thả sao | Chỉ tính việc đã làm | 0/3 → 2/3 → 3/3 | PASS | Discord 18:20–18:23, SQLite giữ ba kết quả sau khởi động lại |
+| LAB-13 | Góp chuyện | Lượt độc lập có Chat, Voice và Reaction | Gửi một tin thường trong kênh được chỉ định, xem lại bảng | Chỉ Chat được tính | 0/3 → 1/3 | PASS | Discord 18:28–18:29 |
+| LAB-14 | Diễn đàn | Cần diễn đàn và bài đang mở | Thả emoji vào bình luận rồi vào tin đầu, xem lại tiến độ | Chỉ tin đầu được tính một lần | Lab chưa bật Community | Chưa chạy | [Điều kiện của Discord](https://support.discord.com/hc/en-us/articles/6208479917079-Forum-Channels-FAQ) |
+| AUTO-02 | Diễn đàn trên máy | Dữ liệu mô phỏng | Thử đúng bài, sai tin, khác người, khác ngày, lặp | Một lượt đúng | Chỉ một nhiệm vụ được tính | PASS local | [Bài kiểm thử](../test/member-quests.test.js) |
+
 ## Nghiệm thu cùng Lead Product
 
 | Mã | Chức năng | Điều kiện | Bước thực hiện | Kết quả mong đợi | Kết quả thực tế | Trạng thái | Bằng chứng |

@@ -1,6 +1,8 @@
 # Cài MarStreak lần đầu
 
-Mặc định, mỗi thành viên nhận **3 trong 11 nhiệm vụ** gồm Voice, Reaction và 9 lệnh của Wheat, Zodiac, Dyno, AsterieBot. Chọn các nhiệm vụ phù hợp với server trước khi chạy. [Danh sách lệnh và mã cấu hình](FEATURES.md#nhiệm-vụ-từ-bot-khác) · [Chạy trên VPS](VPS.md)
+[Hướng dẫn từng nhiệm vụ và cách xem chuỗi bằng `/streak`](DAILY-POOL.md)
+
+Mặc định, mỗi thành viên nhận **3 trong 13 nhiệm vụ** gồm Voice, Reaction, Góp chuyện, Trả lời và 9 lệnh của Wheat, Zodiac, Dyno, AsterieBot. Chọn các nhiệm vụ phù hợp với server trước khi chạy. [Danh sách lệnh và mã cấu hình](FEATURES.md#nhiệm-vụ-từ-bot-khác) · [Chạy trên VPS](VPS.md)
 
 ## 1. Chuẩn bị
 
@@ -73,7 +75,7 @@ notepad .env
 cp .env.example .env
 ```
 
-Mở `.env`, điền token, ID ứng dụng, ID server và các đích đang bật. Giữ dòng `LAB_QUEST_POOL` từ tệp mẫu để dùng đủ 11 nhiệm vụ. Muốn tắt một nhiệm vụ, xóa mã đó cùng dấu phẩy liền kề. Ví dụ, nếu thiếu Dyno, bỏ `dyno-roll` và để trống `LAB_DYNO_ROLL_CHANNEL_ID`. Chỉ để trống biến kênh dùng chung khi đã tắt mọi lệnh dùng biến đó. Thiếu ID bắt buộc sẽ khiến bot dừng khi khởi động.
+Mở `.env`, điền token, ID ứng dụng, ID server và các đích đang bật. Giữ dòng `LAB_QUEST_POOL` từ tệp mẫu để dùng đủ 13 nhiệm vụ và điền ID kênh chat vào `LAB_CHAT_CHANNEL_ID`. Muốn tắt một nhiệm vụ, xóa mã đó cùng dấu phẩy liền kề. Ví dụ, nếu thiếu Dyno, bỏ `dyno-roll` và để trống `LAB_DYNO_ROLL_CHANNEL_ID`. Chỉ để trống biến kênh dùng chung khi đã tắt mọi lệnh dùng biến đó. Thiếu ID bắt buộc sẽ khiến bot dừng khi khởi động.
 
 ```dotenv
 DISCORD_TOKEN=TOKEN_CUA_UNG_DUNG

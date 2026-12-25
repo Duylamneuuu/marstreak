@@ -59,7 +59,7 @@ export function createNativeQuests(config) {
         const links = rooms.slice(0, 3).map(id => '<#' + id + '>').join(', ');
         const where = rooms.length > 3 ? 'phòng Voice hợp lệ, ví dụ ' + links
           : (rooms.length === 1 ? links : 'một trong các phòng ' + links);
-        return 'Ở trong ' + where
+        return 'Bấm ' + where + ' → **Tham gia thoại / Join Voice**. Bạn có thể tắt mic. Ở trong phòng'
           + ' đủ **' + duration + '**, cộng dồn trong ngày. Đã tính **' + voiceProgress(assignment, goal) + '**.';
       },
     },
@@ -82,7 +82,7 @@ export function createNativeQuests(config) {
           const example = reactionRoom(context);
           return 'Thả một emoji mới vào một tin nhắn ở bất kỳ kênh nào Wủy nhìn thấy'
             + (example ? ', ví dụ <#' + example + '>.' : '.')
-            + ' Nếu đã thả từ trước, gỡ rồi thả lại nha.';
+            + ' Nhấn giữ tin (máy tính: di chuột lên tin), bấm mặt cười rồi chọn emoji chưa dùng trên tin đó.';
         }
         const link = guildLink + reactionTarget.channelId + '/' + reactionTarget.messageId;
         const emoji = /^\d{17,20}$/.test(reactionTarget.emoji)

@@ -141,6 +141,22 @@ export function openCheckInStore(databasePath, resetTime = '00:00') {
   }
 
   return {
+    getStreak(guildId, userId, now = new Date()) {
+      const day = checkInDay(now, resetMinutes);
+      const days = [];
+      for (let d = day; days.length < 7; d = previousDay(d)) {
+        days.unshift({ day: d, done: !!hasCheckIn.get(guildId, userId, d) });
+      }
+      let expected = days.at(-1).done ? day : previousDay(day);
+      let count = 0;
+      for (const row of listDays.iterate(guildId, userId, day)) {
+        if (row.checkin_day !== expected) break;
+        count++;
+        expected = previousDay(expected);
+      }
+      return { count, days };
+    },
+
     getQuests(guildId, userId, day) {
       return listQuests.all(guildId, userId, day);
     },

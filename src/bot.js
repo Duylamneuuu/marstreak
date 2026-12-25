@@ -14,7 +14,9 @@ import { createNativeQuests } from './native-quests.js';
 import { createPollQuest } from './poll-quest.js';
 import { createLabCommandQuests } from './integrations/lab-command-quests.js';
 
+import { memberQuests } from './member-quests.js';
 const commands = [
+  new SlashCommandBuilder().setName('streak').setDescription('Xem chuỗi điểm danh và lịch 7 ngày của bạn.'),
   new SlashCommandBuilder().setName('checkin').setDescription('Điểm danh, giữ chuỗi và nhận ba nhiệm vụ hôm nay.'),
   new SlashCommandBuilder().setName('quests').setDescription('Xem cách làm và tiến độ ba nhiệm vụ hôm nay.'),
 ];
@@ -26,7 +28,7 @@ function errorLabel(error) {
 async function start(config) {
   const commandIds = new Map();
   const commandQuests = createLabCommandQuests(config);
-  const definitions = [...createNativeQuests(config), createPollQuest(config.pollTarget, config.resetTime), ...commandQuests];
+  const definitions = [...createNativeQuests(config), ...memberQuests(config), createPollQuest(config.pollTarget, config.resetTime), ...commandQuests];
   const pool = createQuestPool(definitions, config.questKinds);
   const enabled = enabledQuestKinds(config.questKinds);
   const sourceIds = [...new Set(commandQuests.filter(quest => enabled.includes(quest.kind)).map(quest => quest.sourceBotId))];
@@ -140,7 +142,7 @@ async function start(config) {
       voiceTimer = setInterval(handle('Lỗi ghi thời gian Voice', () => {
         if (online) voice.tick();
       }), voiceTickMs);
-      console.log('MarStreak sẵn sàng. Đã kiểm tra ID/quyền và đăng ký /checkin, /quests.');
+      console.log('MarStreak sẵn sàng. Đã kiểm tra ID/quyền và đăng ký /checkin, /quests, /streak.');
     } catch (error) {
       // Discord HTTP errors can carry request details. Log their type and code only.
       console.error('Khởi động thất bại. ' + (error.constructor === Error ? error.message : errorLabel(error)));
@@ -188,6 +190,23 @@ async function start(config) {
     if (result) return notify(result.userId, kind, result.day);
   }
 
+  client.on(Events.Raw, handle('Lỗi nhiệm vụ thành viên', packet => {
+    const d = packet.d;
+    if (d?.guild_id !== config.guildId) return;
+    if (packet.t === 'MESSAGE_REACTION_ADD' && config.forumId) {
+      return completeQuestFromEvent('forum', {packet, room:client.channels.cache.get(d.channel_id)});
+    }
+    if (packet.t !== 'MESSAGE_CREATE' || d.channel_id !== config.chatId || !d.author || d.webhook_id) return;
+    const reply = d.referenced_message;
+    const message = {
+      guildId:d.guild_id, channelId:d.channel_id, author:d.author, type:d.type,
+      createdTimestamp:Date.parse(d.timestamp), reference: {
+        channelId:d.message_reference?.channel_id, messageId:d.message_reference?.message_id,
+      },
+      target:reply && reply.id === d.message_reference?.message_id && !reply.webhook_id ? reply.author : null,
+    };
+    return completeQuestFromEvent('reply', message) || completeQuestFromEvent('chat', message);
+  }));
   client.on(Events.Raw, handle('Lỗi Reaction', packet => completeQuestFromEvent('reaction', packet)));
   if (config.pollTarget) {
     client.on(Events.Raw, handle('Lỗi Bình chọn', packet => completeQuestFromEvent('poll', packet)));

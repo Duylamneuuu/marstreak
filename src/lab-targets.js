@@ -40,6 +40,12 @@ export async function verifyTargets(guild, config) {
   }
 
   const view = PermissionFlagsBits.ViewChannel;
+  if (enabled.includes('chat') || enabled.includes('reply')) {
+    await channel(config.chatId, ChannelType.GuildText, 'LAB_CHAT_CHANNEL_ID', [view, PermissionFlagsBits.ReadMessageHistory]);
+  }
+  if (enabled.includes('forum')) {
+    await channel(config.forumId, ChannelType.GuildForum, 'LAB_FORUM_CHANNEL_ID', [view, PermissionFlagsBits.ReadMessageHistory]);
+  }
   if (config.reactionTarget && enabled.includes('reaction')) {
     const { channelId, messageId, emoji } = config.reactionTarget;
     const room = await channel(channelId, ChannelType.GuildText, 'LAB_REACTION_CHANNEL_ID',
