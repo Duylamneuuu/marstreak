@@ -34,7 +34,7 @@ function setup(t, now = before, resetTime = '00:00') {
   return { store, options, invoke };
 }
 
-test('quest help stays private and never reads or changes attendance, assignments or Voice', async t => {
+test('offline help stays private without accessing attendance, assignments or Voice', async t => {
   const { store, options, invoke } = setup(t);
   options.store = new Proxy({}, { get() { assert.fail('Help must not access the database'); } });
   options.readSourceBots = () => assert.fail('Help must not query source bots');
@@ -128,4 +128,43 @@ test('same-day target lookup delay does not backdate eligibility or roll back at
   assert.match(board.embeds[0].data.description, /0\/3/);
   assert.equal(store.completeQuest('lab', 'member', '2026-11-27', 'community', new Date(before), new Date(start)), false);
   assert.equal(store.completeQuest('lab', 'member', '2026-11-27', 'community', new Date(before)), true);
+});
+
+test('live help only describes assigned tasks, select swaps privately once without changing streak',async t=>{
+  const {store,options,invoke}=setup(t);
+  options.pool.replacement=()=> 'chat';
+  const [card,board]=await invoke('checkin',before);
+  const menu=board.components[1].toJSON().components[0];
+  assert.equal(menu.options.length,3);
+  const help=await invoke('refresh',before,{customId:questHelpId});
+  assert.match(help[0].embeds[0].data.description,/voice/);
+  assert.doesNotMatch(help[0].embeds[0].data.description,/Diễn đàn/);
+  const select={customId:menu.custom_id,isStringSelectMenu:()=>true,values:['voice'],isChatInputCommand:()=>false};
+  const [updated]=await invoke('select',before,select);
+  assert.match(updated.embeds[0].data.description,/Đã đổi/);
+  assert.equal(updated.components.length,1);
+  const [retry]=await invoke('select',before,select);
+  assert.match(retry,/đã đổi/);
+  assert.equal(store.getStreak('lab','member').count,1);
+  assert.equal(store.getQuests('lab','member',store.currentDay()).length,3);
+  t.mock.timers.setTime(after);
+  await invoke('checkin',after);
+  const [stale]=await invoke('select',after,select);
+  assert.match(stale,/đã cũ/);
+  assert(!store.exchanged('lab','member',store.currentDay()));
+});
+
+test('upload permission failures still deliver private text and usable controls',async t=>{
+  const {invoke}=setup(t);
+  const results=[];
+  const send=async payload=>{
+    if(payload.files) throw Object.assign(new Error(),{code:50013});
+    results.push(payload);
+  };
+  await invoke('checkin',before,{editReply:send,followUp:send});
+  assert.equal(results.length,2);
+  assert.equal(results[0].embeds[0].thumbnail,undefined);
+  assert.match(results[1].embeds[0].description,/0\/3/);
+  assert.equal(results[1].flags,MessageFlags.Ephemeral);
+  assert(results[1].components.length);
 });

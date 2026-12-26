@@ -30,8 +30,18 @@ async function start(config) {
   const commandQuests = createLabCommandQuests(config);
   const definitions = [...createNativeQuests(config), ...memberQuests(config), createPollQuest(config.pollTarget, config.resetTime), ...commandQuests];
   const pool = createQuestPool(definitions, config.questKinds);
+  pool.validateGroups();
   const enabled = enabledQuestKinds(config.questKinds);
   const sourceIds = [...new Set(commandQuests.filter(quest => enabled.includes(quest.kind)).map(quest => quest.sourceBotId))];
+  // Share concurrent lookups. Keep only author IDs for the duration of the request.
+  let pendingAuthors;
+  async function canReply(room, userId) {
+    if (!room || !enabled.includes('reply')) return false;
+    pendingAuthors ??= room.messages.fetch({ limit: 25, cache: false })
+      .then(rows => [...rows.values()].filter(m => !m.system && !m.author.bot && !m.webhookId).map(m => m.author.id))
+      .catch(() => []).finally(() => { pendingAuthors = undefined; });
+    return (await pendingAuthors).some(id => id !== userId);
+  }
   const readSourceBots = createQuestBotReader(sourceIds);
   const readReactionTarget = createReactionTargetReader(config.reactionTarget);
   const store = openCheckInStore(config.databasePath, config.resetTime);
@@ -151,7 +161,7 @@ async function start(config) {
   });
 
   client.on(Events.InteractionCreate, handle('Lỗi lệnh DC1', createDailyInteractionHandler({
-    config, store, pool, voice, commandMention, readSourceBots,
+    config, store, pool, voice, commandMention, readSourceBots, canReply,
     readReactionTarget: enabled.includes('reaction') ? readReactionTarget : undefined,
     isOnline: () => online && !stopping,
   })));

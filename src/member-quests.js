@@ -22,7 +22,7 @@ export function memberQuests({guildId, chatId, forumId}) {
   return [
     { kind:'chat', eligible:canChat, verify:m=>proof(m,false),
       instruction:()=> 'Mở <#'+chatId+'>, chạm ô nhắn tin bên dưới và gửi một lời chào hoặc góp chuyện cùng mọi người.' },
-    { kind:'reply', eligible:canChat, verify:m=>proof(m,true),
+    { kind:'reply', eligible:ctx=>canChat(ctx) && ctx.canReply === true, verify:m=>proof(m,true),
       instruction:()=> 'Mở <#'+chatId+'>. Nhấn giữ tin của một bạn khác (máy tính: nhấp chuột phải), chọn **Trả lời / Reply**, viết câu trả lời và gửi. Chọn tin của người thật nhé.' },
     { kind:'forum', eligible:ctx=>Boolean(forumId && ctx.channels.get(forumId)?.type===ChannelType.GuildForum &&
         [...ctx.channels.values()].some(t=>t.type===ChannelType.PublicThread && t.parentId===forumId &&

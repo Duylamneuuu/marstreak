@@ -86,6 +86,16 @@ export async function renderQuestCard(quests, voiceSeconds, { compact = false, c
   const key = JSON.stringify([compact, completedKind, voiceSeconds, quests.map(({ kind, completed_at, voice_ms }) =>
     [kind, Boolean(completed_at), Math.floor((voice_ms ?? 0) / 1000)])]);
   if (cache.has(key)) return cache.get(key);
+  // Share simultaneous renders. Under a burst keep the text board usable.
+  if (pending.has(key)) return pending.get(key);
+  if (pending.size >= 8) return null;
+  const work = compose(quests, voiceSeconds, compact, completedKind, key).finally(() => pending.delete(key));
+  pending.set(key, work);
+  return work;
+}
+
+const pending = new Map();
+async function compose(quests, voiceSeconds, compact, completedKind, key) {
   // Keep text replies available if the host cannot load Sharp's native binary.
   const { default: sharp } = await import('sharp');
   const complete = quests.filter(quest => quest.completed_at).length === 3;
@@ -111,6 +121,7 @@ export async function questVisual(content, quests, voiceSeconds, options) {
   const embed = new EmbedBuilder().setColor(0xe11d2e).setDescription(content);
   try {
     const image = await renderQuestCard(quests, voiceSeconds, options);
+    if (!image) return { embeds: [embed] };
     embed.setImage('attachment://daily-quest.png');
     return { embeds: [embed], files: [new AttachmentBuilder(image, {
       name: 'daily-quest.png',

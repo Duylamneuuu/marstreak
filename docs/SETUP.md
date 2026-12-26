@@ -30,6 +30,7 @@ Mở **User Settings** bằng nút bánh răng cạnh avatar Discord. Trong mụ
 | Kênh chữ để gọi `/checkin` và `/quests` | View Channel | View Channel, Use Application Commands |
 | Một phòng Voice thông thường | View Channel | View Channel, Connect |
 | Một kênh chữ có ít nhất một tin để thả emoji | View Channel | View Channel, Read Message History, Add Reactions |
+| Kênh Góp chuyện và Trả lời | View Channel, Read Message History | View Channel, Read Message History, Send Messages |
 | Kênh lệnh bot ngoài | View Channel | View Channel, Use Application Commands và quyền gọi lệnh tương ứng |
 
 Kiểm tra từng lệnh trong kênh dự kiến bằng tài khoản thành viên. Chọn đúng ứng dụng và kiểm tra phản hồi công khai. Nếu thiếu ứng dụng hoặc lệnh, xóa các mã tương ứng ở bước 4. Có thể dùng chung một kênh chữ cho nhiều lệnh.
@@ -38,6 +39,7 @@ Kiểm tra từng lệnh trong kênh dự kiến bằng tài khoản thành viê
 | --- | --- |
 | **Copy Server ID** trên biểu tượng server thử | `DISCORD_GUILD_ID` |
 | **Copy Channel ID** trên phòng Voice | `LAB_VOICE_CHANNEL_IDS` |
+| **Copy Channel ID** trên kênh trò chuyện | `LAB_CHAT_CHANNEL_ID` |
 | **Copy Channel ID** trên từng kênh lệnh | [Sáu biến kênh bot ngoài](FEATURES.md#nhiệm-vụ-từ-bot-khác) |
 
 Sao chép ID dưới dạng chuỗi chữ số. Nếu nhiều nhóm lệnh chạy chung kênh, điền cùng ID vào từng biến tương ứng.
@@ -93,12 +95,13 @@ LAB_ZODIAC_LIKES_CHANNEL_ID=ID_KENH_LENH
 LAB_ZODIAC_QUEST_CHANNEL_ID=ID_KENH_LENH
 LAB_DYNO_ROLL_CHANNEL_ID=ID_KENH_LENH
 LAB_ASTERIE_QUEST_CHANNEL_ID=ID_KENH_LENH
-LAB_QUEST_POOL=voice,reaction,wheat-tarot,wheat-coinflip,zodiac-likes,zodiac-compatibility,zodiac-crystal,zodiac-coinflip,dyno-roll,asterie-astrology,asterie-astromeme
+LAB_CHAT_CHANNEL_ID=ID_KENH_TRO_CHUYEN
+LAB_QUEST_POOL=voice,reaction,chat,reply,wheat-tarot,wheat-coinflip,zodiac-likes,zodiac-compatibility,zodiac-crystal,zodiac-coinflip,dyno-roll,asterie-astrology,asterie-astromeme
 ```
 
 Giữ token và `.env` riêng trên máy chạy bot. SQLite được tạo tự động. Giờ làm mới là **00:00 Việt Nam**. Khi nâng cấp, kiểm tra dòng `LAB_QUEST_POOL` hiện có vì nó được ưu tiên hơn mặc định. Nếu trước đây chưa khai báo dòng này, hãy chọn danh sách trước khi chạy bản mới.
 
-**Thử riêng khi chưa có bot ngoài** — đặt `LAB_QUEST_POOL=voice,reaction,community` và điền `LAB_COMMUNITY_THREAD_ID` bằng ID của một thread công khai đang mở. Bot cần thấy kênh cha và thành viên cần quyền gửi tin trong thread.
+Khi chưa có bot ngoài, dùng `LAB_QUEST_POOL=voice,reaction,chat,reply` cùng `LAB_REACTION_MODE=any`. Điền ID phòng Voice và kênh trò chuyện. Cần ít nhất một tin để thả emoji. Ba nhóm gồm Voice, cảm xúc và trò chuyện. Nếu chỉ còn đúng ba nhóm, có thể không có việc để đổi. [Quy tắc đổi](DAILY-POOL.md)
 
 ## 5. Bật bot và thử như một thành viên
 
@@ -144,7 +147,7 @@ npm run backup
 
 Chờ dòng **Backup SQLite hợp lệ** và giữ tệp ở đường dẫn được in. Script dùng API sao lưu SQLite và kiểm tra bản sao, có thể chạy khi bot còn hoạt động. Với đường dẫn mẫu, backup nằm dưới `data/backups/`. Trước khi cập nhật source, sao lưu, ghi phiên bản đang chạy và giữ cấu hình; [quy trình khôi phục, nâng cấp và quay lui](VPS.md#5-sao-lưu-khôi-phục-và-nâng-cấp) nêu các bước tiếp theo.
 
-Để bật lại lệnh đã tắt hoặc thêm Poll, xem [FEATURES](FEATURES.md): cài bot nguồn nếu cần, điền kênh và thêm mã tương ứng vào `LAB_QUEST_POOL`, rồi khởi động lại. Giữ ít nhất ba loại khả dụng với role thành viên. Khi dừng giao một loại, giữ cấu hình đích cũ đến hết ngày để người đã nhận làm nốt. Đổi đích hoặc luật sau giờ làm mới. Cách sửa lời, ảnh và logic nằm ở [MAINTENANCE](MAINTENANCE.md).
+Để bật lại lệnh đã tắt hoặc thêm Poll, xem [FEATURES](FEATURES.md): cài bot nguồn nếu cần, điền kênh và thêm mã tương ứng vào `LAB_QUEST_POOL`, rồi khởi động lại. Giữ ít nhất ba nhóm khả dụng với role thành viên. Khi dừng giao một loại, giữ cấu hình đích cũ đến hết ngày để người đã nhận làm nốt. Đổi đích hoặc luật sau giờ làm mới. Cách sửa lời, ảnh và logic nằm ở [MAINTENANCE](MAINTENANCE.md).
 
 ## Nếu chưa chạy được
 

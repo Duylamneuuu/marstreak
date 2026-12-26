@@ -33,7 +33,7 @@ export function createNativeQuests(config) {
   const guildLink = 'https://discord.com/channels/' + config.guildId + '/';
   const threadLink = guildLink + config.threadId;
   const reactionTarget = config.reactionTarget;
-  const canJoin = (room, context) => room?.type === ChannelType.GuildVoice
+  const canJoin = (room, context) => room?.type === ChannelType.GuildVoice && (!room.full || room.members?.has(context.member?.id))
     && hasPermissions(room, context.botMember, view)
     && hasPermissions(room, context.member, [view, PermissionFlagsBits.Connect]);
 

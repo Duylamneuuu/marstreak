@@ -54,6 +54,11 @@ export function openCheckInStore(databasePath, resetTime = '00:00') {
       checked_in_at TEXT NOT NULL,
       PRIMARY KEY (guild_id, user_id, checkin_day)
     ) STRICT;
+    CREATE TABLE IF NOT EXISTS quest_exchanges (
+      guild_id TEXT NOT NULL, user_id TEXT NOT NULL, day TEXT NOT NULL,
+      old_kind TEXT NOT NULL, new_kind TEXT NOT NULL,
+      PRIMARY KEY (guild_id,user_id,day)
+    ) STRICT;
     CREATE TABLE IF NOT EXISTS daily_quests (
       guild_id TEXT NOT NULL,
       user_id TEXT NOT NULL,
@@ -87,6 +92,9 @@ export function openCheckInStore(databasePath, resetTime = '00:00') {
     SELECT kind, completed_at, voice_ms FROM daily_quests
     WHERE guild_id = ? AND user_id = ? AND day = ? ORDER BY rowid
   `);
+  const exchanged = db.prepare('SELECT 1 FROM quest_exchanges WHERE guild_id=? AND user_id=? AND day=?');
+  const addExchange = db.prepare('INSERT INTO quest_exchanges VALUES (?,?,?,?,?)');
+  const removeQuest = db.prepare('DELETE FROM daily_quests WHERE guild_id=? AND user_id=? AND day=? AND kind=? AND completed_at IS NULL');
   const insertQuest = db.prepare(`
     INSERT INTO daily_quests (guild_id, user_id, day, kind, assigned_at) VALUES (?, ?, ?, ?, ?)
   `);
@@ -155,6 +163,38 @@ export function openCheckInStore(databasePath, resetTime = '00:00') {
         expected = previousDay(expected);
       }
       return { count, days };
+    },
+
+    hasCheckIn(guildId, userId, day) {
+      return !!hasCheckIn.get(guildId,userId,day);
+    },
+
+    history(guildId, userId, day) {
+      let days = 0;
+      for (const row of listDays.iterate(guildId, userId, day)) {
+        if (row.checkin_day < day && ++days >= 3) break;
+      }
+      return { beginner: days < 3, yesterday: listQuests.all(guildId, userId, previousDay(day)).map(q => q.kind) };
+    },
+
+    exchanged(guildId, userId, day) {
+      return !!exchanged.get(guildId,userId,day);
+    },
+
+    exchange(guildId, userId, day, kind, replacement, clock = () => new Date()) {
+      return transaction(() => {
+        const now = clock();
+        const key = [guildId,userId,day];
+        if (checkInDay(now, resetMinutes) !== day || exchanged.get(...key) || !hasCheckIn.get(...key)) return false;
+        const rows = listQuests.all(...key);
+        if (rows.length !== dailyQuestCount || !rows.some(q => q.kind === kind && !q.completed_at)) return false;
+        const next = replacement(rows);
+        if (!next || rows.some(q => q.kind === next)) return false;
+        if (!removeQuest.run(...key,kind).changes) return false;
+        insertQuest.run(...key,next,now.toISOString());
+        addExchange.run(...key,kind,next);
+        return true;
+      });
     },
 
     getQuests(guildId, userId, day) {

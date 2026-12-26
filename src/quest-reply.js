@@ -1,4 +1,4 @@
-import { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder } from 'discord.js';
+import { ActionRowBuilder, StringSelectMenuBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder } from 'discord.js';
 import { dailyQuestCount } from './quest-pool.js';
 import { questVisual } from './quest-visual.js';
 
@@ -19,21 +19,19 @@ function questActions({ includeHelp = true } = {}) {
   return [row];
 }
 
-export function makeQuestHelp({ checkInCommand, questsCommand, resetTime }) {
-  const content = [
-    '**1. Nhận nhiệm vụ**\nDùng ' + checkInCommand + '. Wủy gửi thẻ điểm danh và ba nhiệm vụ ngay sau đó.',
-    '**2. Làm theo từng dòng**\nBấm tên kênh hoặc link trong nhiệm vụ để đến đúng chỗ. Làm sau khi nhận nhiệm vụ nha.',
-    '• **Trò chuyện:** bấm tên kênh, viết vào ô cuối màn hình rồi gửi. Nếu được giao **Trả lời**, nhấn giữ tin của người khác hoặc nhấp chuột phải, chọn **Reply** trước khi viết.',
-    '• **Diễn đàn:** mở bài đang hoạt động và thả cảm xúc vào tin đầu bài. Chỉ mở bài thì chưa tính.',
-    '• **Gõ lệnh:** bấm ô chat, gõ dấu / và tên lệnh. Chọn dòng có đúng tên ứng dụng, điền các ô được hỏi rồi nhấn Enter hoặc nút gửi.',
-    '• **Voice:** ở đủ thời lượng trong phòng hợp lệ. Xem các phòng gợi ý trên bảng. Rời rồi vào lại vẫn cộng dồn trong ngày.',
-    '• **Thả emoji:** nhấn giữ tin hoặc di chuột lên tin, bấm mặt cười và chọn biểu tượng. Chỉ tính lượt thả mới. Nếu bảng chỉ định một tin, dùng đúng tin và emoji đó.',
-    '**3. Xem kết quả**\nWủy tự ghi nhận, bạn không cần nộp ảnh. Bấm **Xem tiến độ mới** hoặc dùng ' + questsCommand + ' để cập nhật bảng.',
-    '**Chưa thấy tick?**\nKiểm tra đúng nhiệm vụ được giao, đúng kênh và đúng bot. Nếu thiếu quyền hoặc không thấy lệnh, nhờ quản trị viên kiểm tra. Không nhận được tin nhắn riêng vẫn xem tiến độ bằng ' + questsCommand + ' nha.',
-    '**Giữ chuỗi**\nĐiểm danh và ba nhiệm vụ được tính riêng. Điểm danh mỗi ngày vẫn giữ chuỗi dù chưa xong 3/3. Ngày mới bắt đầu lúc **' + resetTime + '** (giờ Việt Nam).',
-  ].join('\n\n');
+export const swapPrefix = 'dc1:swap:';
+
+export function makeQuestHelp({ checkInCommand, questsCommand, resetTime, quests, pool, context }) {
+  const lines = quests?.length ? quests.map(q =>
+    (q.completed_at ? '✅ ' : '• ') + '**' + pool.name(q.kind) + '**' +
+      (q.completed_at ? ' · Xong' : '\n' + pool.instruction(q, context)))
+    : ['Gõ ' + checkInCommand + ' để điểm danh. Nếu đã điểm danh, mở ' + questsCommand + ' để xem bảng hôm nay.'];
+  if (quests?.some(q => !q.completed_at && q.kind.includes('-'))) {
+    lines.push('Trong ô chat, gõ dấu / rồi nhập tên lệnh. Chọn dòng có đúng tên bot, điền các ô bắt buộc và bấm gửi. Phản hồi chỉ bạn thấy sẽ không được tính.');
+  }
+  lines.push('Bấm **Xem tiến độ mới** sau khi làm. Điểm danh là đủ giữ chuỗi, kể cả khi chưa xong cả ba việc. Ngày mới bắt đầu lúc ' + resetTime + ' (giờ Việt Nam).');
   return {
-    embeds: [new EmbedBuilder().setColor(0xe85e3c).setTitle('Làm nhiệm vụ trong 3 bước').setDescription(content)],
+    embeds: [new EmbedBuilder().setColor(0xe85e3c).setTitle('Cách làm hôm nay').setDescription(lines.join('\n\n'))],
     components: questActions({ includeHelp: false }),
   };
 }
@@ -45,7 +43,7 @@ const progressCopy = [
   'Xong cả ba việc rồi! Mai ghé Ổ Wủy tiếp nha ✨',
 ];
 
-export async function makeQuestBoard(quests, { pool, context, voiceSeconds, resetTime, checkInCommand }) {
+export async function makeQuestBoard(quests, { pool, context, voiceSeconds, resetTime, checkInCommand, swapDay, notice }) {
   if (!quests?.length) {
     return {
       content: Array.isArray(quests) ? 'Đã điểm danh. Wủy đang chờ đủ ba việc bạn có thể làm. Bạn mở lại `/quests` sau nha.' : 'Wủy Con chưa điểm danh hôm nay. Dùng ' + checkInCommand + ' để giữ chuỗi và nhận ba nhiệm vụ nha.',
@@ -64,14 +62,25 @@ export async function makeQuestBoard(quests, { pool, context, voiceSeconds, rese
     '',
     lines.join('\n\n'),
     '',
+    ...(notice ? [notice] : []),
     progressCopy[done],
-    'Bấm **Xem tiến độ mới** để cập nhật bảng nha.',
+    ...(done < dailyQuestCount ? ['Bấm **Xem tiến độ mới** để cập nhật bảng nha.'] : []),
     'Làm mới lúc **' + resetTime + '** (giờ Việt Nam).',
   ].join('\n');
 
+  const components = questActions();
+  if (swapDay && done < dailyQuestCount) {
+    components.push(new ActionRowBuilder().addComponents(new StringSelectMenuBuilder()
+      .setCustomId(swapPrefix + swapDay)
+      .setPlaceholder('Đổi ngay 1 việc · 1 lần/ngày')
+      .addOptions(quests.filter(q => !q.completed_at).map(q => ({
+        label: pool.name(q.kind), value: q.kind,
+        description: q.kind === 'voice' ? 'Đổi sẽ bỏ thời gian Voice đã tích lũy cho việc này.' : 'Giữ nguyên hai việc còn lại.',
+      })))));
+  }
   return {
     ...await questVisual(content, quests, voiceSeconds),
-    components: questActions(),
+    components,
   };
 }
 

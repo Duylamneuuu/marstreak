@@ -1,21 +1,38 @@
 import { randomInt } from 'node:crypto';
 
-// Pick at most one option per activity before SQLite draws three groups.
-export function groupChoices(kinds, external) {
-  const groups = new Map();
-  for (const kind of new Set(kinds)) {
-    const key = external(kind) ? 'commands' : ['chat','reply'].includes(kind) ? 'chat'
-      : ['reaction','forum'].includes(kind) ? 'reaction' : kind;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(kind);
-  }
-  return [...groups].map(([key, options]) => {
-    if (key === 'commands') {
-      const simple = options.filter(k => ['wheat-tarot','wheat-coinflip','dyno-roll','zodiac-coinflip'].includes(k));
-      if (simple.length && randomInt(4) !== 0) options = simple;
+
+const easy = new Set(['wheat-tarot','wheat-coinflip','dyno-roll','zodiac-coinflip']);
+function family(kind, external) {
+  if (external(kind)) return 'commands';
+  if (['chat','reply'].includes(kind)) return 'chat';
+  if (['reaction','forum'].includes(kind)) return 'reaction';
+  return kind;
+}
+
+function choose(options, history) {
+  if (history.beginner && options.includes('chat') && !history.yesterday?.includes('chat')) return 'chat';
+  const fresh = options.filter(k => !history.yesterday?.includes(k));
+  if (fresh.length) options = fresh;
+  const simple = options.filter(k => easy.has(k));
+  if (simple.length && (history.beginner || randomInt(4) !== 0)) options = simple;
+  return options[randomInt(options.length)];
+}
+
+export function groupChoices(kinds, external, history = {}) {
+  const groups = Map.groupBy(new Set(kinds), kind => family(kind, external));
+  const choices = [...groups.values()].map(options => choose(options, history));
+  // When there are alternatives, rest Voice more often after a Voice day.
+  if (choices.length > dailyQuestCount && choices.includes('voice')) {
+    const rested = history.yesterday?.includes('voice');
+    const other = choices.find(k => external(k));
+    if (history.beginner && other) {
+      // Keep chat and emoji in the starter set. Avoid consecutive Voice days.
+      choices.splice(choices.indexOf(rested || randomInt(3) !== 0 ? 'voice' : other), 1);
+    } else if (randomInt(4) < (rested ? 3 : 1)) {
+      choices.splice(choices.indexOf('voice'), 1);
     }
-    return options[randomInt(options.length)];
-  });
+  }
+  return choices;
 }
 
 export const dailyQuestCount = 3;
@@ -35,11 +52,28 @@ export function createQuestPool(definitions, configuredKinds) {
   }
   if (enabled.length < dailyQuestCount) throw new Error('LAB_QUEST_POOL cần ít nhất 3 quest.');
 
+  const external = kind => quests.get(kind)?.sourceBotId;
+  const legacy = enabled.every(external);
+  const group = kind => legacy ? kind : family(kind, external);
   return {
-    choices(context) {
+    validateGroups() {
+      if (new Set(enabled.map(group)).size < dailyQuestCount) {
+        throw new Error('LAB_QUEST_POOL cần 3 nhóm khác nhau. Chat và Reply cùng nhóm. Các lệnh ngoài cùng nhóm.');
+      }
+    },
+    replacement(context, current, remove) {
+      const retained = new Set(current.filter(q => q.kind !== remove).map(q => group(q.kind)));
+      const options = this.eligibleKinds(context).filter(k => k !== remove && !retained.has(group(k)));
+      if (remove === 'chat' && options.includes('reply')) return 'reply';
+      if (remove === 'reply' && options.includes('chat')) return 'chat';
+      const different = options.filter(k => group(k) !== group(remove));
+      const candidates = groupChoices(different.length ? different : options, external, { beginner: true });
+      return candidates.length ? candidates[randomInt(candidates.length)] : null;
+    },
+    choices(context, history) {
       // Old bot-only demos have no native activities. Keep their explicit legacy pool usable.
-      if (enabled.every(kind => quests.get(kind).sourceBotId)) return this.eligibleKinds(context);
-      return groupChoices(this.eligibleKinds(context), kind => quests.get(kind).sourceBotId);
+      if (legacy) return this.eligibleKinds(context);
+      return groupChoices(this.eligibleKinds(context), external, history);
     },
     eligibleKinds(context) {
       return enabled.filter(kind => quests.get(kind).eligible(context));
