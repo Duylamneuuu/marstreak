@@ -1,6 +1,6 @@
 # Tính năng và cấu hình
 
-Mỗi ngày, MarStreak rút ba loại nhiệm vụ khác nhau từ `LAB_QUEST_POOL` mà thành viên đủ quyền làm. Gọi lại hoặc khởi động lại giữ bộ đã giao. Khi có dưới ba loại khả dụng, lượt điểm danh vẫn được lưu. Mở lại `/quests` trong cùng ngày khi đủ điều kiện. Ngày điểm danh tính theo lúc Discord nhận lệnh. Nếu thông tin nhiệm vụ chỉ sẵn sàng sau reset, dùng `/checkin` để nhận việc của ngày mới.
+Mỗi ngày, MarStreak rút ba loại nhiệm vụ khác nhau từ `LAB_QUEST_POOL` mà thành viên đủ quyền làm. Gọi lại hoặc khởi động lại giữ bộ đã giao. Khi có dưới ba nhóm khả dụng, lượt điểm danh vẫn được lưu. Mở lại `/quests` trong cùng ngày khi đủ điều kiện. Ngày điểm danh tính theo lúc Discord nhận lệnh. Nếu thông tin nhiệm vụ chỉ sẵn sàng sau reset, dùng `/checkin` để nhận việc của ngày mới.
 
 ## Trạng thái tính năng
 
@@ -50,7 +50,7 @@ Bot cần thấy kênh được cấu hình. Thời lượng Voice tính theo c�
 
 Sửa cấu hình rồi khởi động lại. Bot kiểm tra đích của những việc đang giao. Một việc đã bỏ khỏi danh sách vẫn được chấm cho người đã nhận nếu đích cũ còn hợp lệ. Với Poll, giờ đóng ghi theo dạng `2026-12-01T00:00:00+07:00`, bằng hoặc sớm hơn giờ đóng thật. Thành viên chọn một đáp án rồi bấm **Vote**. Đổi phiếu vẫn tính một lần. Bot dùng `GuildMessagePolls`, không lưu đáp án và không cần Message Content Intent. Discord có thể ẩn chi tiết của bài Poll do thành viên tạo, vì vậy Ops đối chiếu link và thời hạn bằng giao diện. [Tạo và vote Poll](https://support.discord.com/hc/en-us/articles/22163184112407-Polls-FAQ) · [Sự kiện Gateway](https://docs.discord.com/developers/events/gateway-events#message-poll-vote-add)
 
-Giữ ít nhất ba quest đủ điều kiện. Khi đổi đích hoặc luật, chọn sau giờ làm mới để người đã nhận vẫn làm đúng việc được giao. Để Poll có mặt trong mỗi bộ ba, dùng `voice,reaction,poll` với SQLite thử riêng.
+Giữ ít nhất ba nhóm đủ điều kiện. Khi đổi đích hoặc luật, chọn sau giờ làm mới để người đã nhận vẫn làm đúng việc được giao. Để Poll có mặt trong mỗi bộ ba, dùng `voice,reaction,poll` với SQLite thử riêng.
 
 ## Nhiệm vụ từ bot khác
 
@@ -80,6 +80,7 @@ Khi bật Poll, chọn bài còn mở tới ít nhất kỳ làm mới tiếp th
 | Bảng | Dữ liệu của một thành viên trong một server |
 | --- | --- |
 | `checkins` | Mỗi ngày có tối đa một dòng. Bot tính chuỗi từ các ngày điểm danh liên tiếp. |
+| `quest_exchanges` | Mỗi lần đổi thành công lưu loại cũ và mới theo server, thành viên và ngày. Tối đa một dòng mỗi ngày cho mỗi người trong server. |
 | `daily_quests` | Mỗi loại nhiệm vụ được giao có một dòng cho ngày đó. `assigned_at` ghi lúc giao, `completed_at` ghi lúc xong và `voice_ms` lưu thời lượng Voice đã tính cho nhiệm vụ. |
 
-Để tạm ngừng một việc, bỏ mã khỏi `LAB_QUEST_POOL` và giữ cấu hình đích đến hết ngày để thành viên làm nốt. Giữ lịch sử trong hai bảng. Khi viết một loại nhiệm vụ mới, đăng ký mã riêng cùng cách kiểm tra quyền, lời hướng dẫn và sự kiện chứng minh hoàn thành. Thử cả đúng người, sai người và sự kiện lặp trong Lab trước khi thêm mã vào danh sách giao. [Cấu trúc dữ liệu](../src/checkins.js) · [Cách đăng ký lệnh bot ngoài](../src/integrations/lab-command-quests.js) · [Test chấm nhiệm vụ](../test/slash-command-quests.test.js)
+Để tạm ngừng một việc, bỏ mã khỏi `LAB_QUEST_POOL` và giữ cấu hình đích đến hết ngày để thành viên làm nốt. Giữ lịch sử trong cả ba bảng. Xem [báo cáo tổng hợp](ANALYTICS.md). Khi viết một loại nhiệm vụ mới, đăng ký mã riêng cùng cách kiểm tra quyền, lời hướng dẫn và sự kiện chứng minh hoàn thành. Thử cả đúng người, sai người và sự kiện lặp trong Lab trước khi thêm mã vào danh sách giao. [Cấu trúc dữ liệu](../src/checkins.js) · [Cách đăng ký lệnh bot ngoài](../src/integrations/lab-command-quests.js) · [Test chấm nhiệm vụ](../test/slash-command-quests.test.js)

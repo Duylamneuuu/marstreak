@@ -11,7 +11,8 @@ Sao chép phần dưới để ghim trong server. Nếu ứng dụng có tên hi
 
 1. Gõ /checkin, chọn lệnh của MarStreak để điểm danh. Bảng 3 nhiệm vụ sẽ hiện ngay bên dưới.
 2. Làm đúng 3 việc được giao, trong kênh hoặc tin nhắn ghi trên bảng. Với nhiệm vụ gọi lệnh, chọn đúng bot trong menu Discord rồi gửi lệnh.
-3. Làm xong, bấm “Xem tiến độ mới” hoặc dùng /quests của MarStreak. Nhiệm vụ được ghi nhận tự động, không cần gửi ảnh chứng minh.
+3. Nếu không tiện làm một việc, mở “Đổi ngay 1 việc” rồi chọn việc muốn bỏ. Chọn là đổi ngay nếu có việc thay thế. Chỉ đổi được một lần trong ngày.
+4. Làm xong, bấm “Xem tiến độ mới” hoặc dùng /quests của MarStreak. Nhiệm vụ được ghi nhận tự động, không cần gửi ảnh chứng minh.
 
 🔥 Streak là số ngày điểm danh liên tiếp. Điểm danh vẫn giữ streak dù hôm đó chưa đủ 3/3 nhiệm vụ.
 🕒 Làm việc sau khi nhận nhiệm vụ và trước giờ làm mới ghi trên bảng (giờ Việt Nam). Sang ngày mới, dùng /checkin để nhận bộ mới.
@@ -34,6 +35,8 @@ Chỉ làm những loại xuất hiện trên bảng của bạn. Với lệnh b
 
 | Nhiệm vụ | Cách làm |
 | --- | --- |
+| **Góp chuyện** | Mở kênh ghi trên bảng, viết một tin phù hợp rồi bấm gửi. |
+| **Trả lời một bạn** | Nhấn giữ tin của thành viên khác hoặc nhấp chuột phải trên máy tính. Chọn Reply, viết câu trả lời rồi gửi. Trả lời bot hoặc chính mình sẽ không được tính. |
 | **Vào phòng Voice** | Ở phòng Voice hợp lệ đủ thời lượng ghi trên bảng. Khi có hơn ba phòng, bảng nêu ba phòng ví dụ. Xem phần “Đã tính” để biết còn bao lâu. Rời rồi vào lại giữ thời gian đã tích lũy trong ngày; chỉ thời gian ở các phòng đã cấu hình mới được cộng. |
 | **Thả emoji** | Nếu bảng dẫn tới một tin cụ thể, thả đúng emoji vào tin đó. Ở chế độ tự chọn, thả vào tin bất kỳ trong kênh bot nhìn thấy. Kênh trên bảng là một ví dụ. Cần một lượt thả mới sau khi nhận nhiệm vụ; emoji còn từ hôm trước phải gỡ rồi thả lại. |
 | **Gửi tin trong chủ đề** | Mở chủ đề được dẫn trên bảng, gửi một tin hoặc trả lời cuộc trò chuyện. Viết phù hợp chủ đề và nội quy; nhiệm vụ ghi nhận lượt tham gia, không chấm nội dung câu trả lời. |
@@ -49,6 +52,10 @@ Chỉ làm những loại xuất hiện trên bảng của bạn. Với lệnh b
 | **Xem meme cung hoàng đạo** | Chọn `/astromeme` của **AsterieBot** rồi gửi. |
 
 **Với bot ngoài:** nhiệm vụ tính lượt dùng đúng lệnh khi bot đó có phản hồi công khai trong kênh, kể cả thông báo đang tải. Kết quả Tarot hay mặt đồng xu không cần đạt một giá trị nhất định. Phản hồi chỉ mình bạn thấy không dùng để ghi nhận các nhiệm vụ này.
+
+## Đổi một nhiệm vụ
+
+Trong bảng mới nhất, chọn **Đổi ngay 1 việc** rồi chọn việc chưa xong muốn thay. Việc mới nằm cuối bảng và chỉ tính từ lúc đổi. Nếu bỏ Voice, số phút của nhiệm vụ đó sẽ mất. Hai việc còn lại và chuỗi điểm danh được giữ nguyên. Nếu chưa có lựa chọn phù hợp, bạn vẫn còn lượt đổi.
 
 ## Nếu chưa thấy hoàn thành
 

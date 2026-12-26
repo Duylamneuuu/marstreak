@@ -12,6 +12,7 @@ Khi tiếp quản, đọc [Bàn giao](docs/HANDOFF.md) và [Trạng thái tính 
 | --- | --- |
 | Cài bot lần đầu | [Hướng dẫn từng bước: app, quyền, ID, cấu hình và chạy thử](docs/SETUP.md) |
 | Hướng dẫn thành viên | [Tin nhắn có thể ghim và cách làm từng nhiệm vụ](docs/MEMBER-GUIDE.md) |
+| Kiểm thử ngày 26/12 | [Test Case hai tài khoản và kiểm thử tải](docs/QA-2026-12-26.md) · [Đọc số liệu Product](docs/ANALYTICS.md) |
 | Xem sản phẩm | [Demo 0/3 đến 3/3](docs/demo/README.md) · [Test Case và bằng chứng Lab](docs/DC1-TEST-CASE-2026-11-30.md) |
 | Duyệt phạm vi và phân công | [Hồ sơ bàn giao](docs/HANDOFF.md) |
 | Cấu hình danh sách nhiệm vụ và quyền | [Tính năng và cấu hình](docs/FEATURES.md) |
@@ -21,7 +22,9 @@ Khi tiếp quản, đọc [Bàn giao](docs/HANDOFF.md) và [Trạng thái tính 
 
 ## Chạy thử trong server Discord riêng
 
-Tải source bằng **Code → Download ZIP** hoặc Git. Tạo **server thử và ứng dụng Discord riêng**, rồi điền token và bốn ID của môi trường đó. Mỗi bản cài tạo SQLite khi chạy lần đầu. Làm theo [hướng dẫn cài từng bước](docs/SETUP.md).
+Tải source bằng **Code → Download ZIP** hoặc Git. Tạo **server thử và ứng dụng Discord riêng**, rồi điền token và các ID của môi trường đó. Mỗi bản cài tạo SQLite khi chạy lần đầu. Làm theo [hướng dẫn cài từng bước](docs/SETUP.md).
+
+Ba ngày điểm danh đầu ưu tiên thao tác dễ. Thành viên có thể đổi một việc chưa xong mỗi ngày nếu còn lựa chọn hợp lệ.
 
 Mặc định giao **3 trong 13 nhiệm vụ** gồm Voice, Reaction, Góp chuyện, Trả lời và 9 lệnh của Wheat, Zodiac, Dyno, AsterieBot. Trong `LAB_QUEST_POOL`, xóa mã chưa dùng và giữ ít nhất ba nhóm khả dụng. Điền ID kênh cho từng nhóm lệnh còn bật. Các bản cài đã có danh sách riêng tiếp tục dùng danh sách đó. [Cấu hình mẫu và các tính năng tùy chọn](docs/FEATURES.md#trạng-thái-tính-năng)
 

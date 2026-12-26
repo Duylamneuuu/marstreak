@@ -86,7 +86,7 @@ sudo -u marstreak /opt/marstreak-node/bin/node --env-file=/etc/marstreak/marstre
 | --- | --- |
 | Bot offline | Xem `systemctl status` và `journalctl`. Kiểm tra token, Application ID, mạng tới Discord và quyền đọc file cấu hình. |
 | Thiếu lệnh | Kiểm tra app đã cài vào đúng guild, scope `applications.commands` và quyền thành viên. |
-| Không nhận ba quest | Kiểm tra ít nhất ba mã đã khai báo, đúng ID đích và thành viên làm được. |
+| Không nhận ba quest | Kiểm tra ít nhất ba nhóm đã khai báo, đúng ID đích và thành viên làm được. |
 | Quest không tăng | Điểm danh trước, chọn đúng app và kênh. Với Poll, bấm **Vote** trong đúng bài còn mở. Với Voice, xem thời gian đã tính và phòng trên thẻ. |
 | Không nhận DM khi đạt 3/3 | Mở `/quests` để xem kết quả đã ghi. Để gửi DM, đặt `QUEST_COMPLETION_DM=true` trong cấu hình VPS, khởi động lại dịch vụ và kiểm tra quyền nhận tin riêng. |
 | Thẻ thiếu ảnh | Kiểm tra các PNG trong `assets/` và dependency Sharp. Hướng dẫn dạng chữ vẫn hiện trong embed. |
@@ -95,4 +95,4 @@ Trước khi mở cho thành viên, kiểm tra dịch vụ trên VPS đích, th�
 
 ## Yêu cầu xóa dữ liệu thành viên
 
-Ops nhận yêu cầu qua kênh riêng, xác nhận tài khoản Discord của người yêu cầu và đúng server. SQLite lưu lượt điểm danh, tiến độ quest và thời gian Voice theo ID. Thử quy trình trên bản sao trước. Khi được phép xử lý, dừng dịch vụ, dùng một giao dịch SQLite có tham số để xóa các hàng khớp cả guild_id và user_id ở daily_quests và checkins. Kiểm tra cả hai bảng trả về 0 hàng cho cặp ID đó trước khi commit. Bật lại dịch vụ, ghi ngày xử lý vào sổ vận hành hạn chế truy cập. Khi phục hồi backup cũ, áp dụng lại yêu cầu xóa trước khi bật bot. Lead và Ops điền người tiếp nhận, thời hạn lưu dữ liệu và vòng đời bản sao trước khi chạy chính thức.
+Ops nhận yêu cầu qua kênh riêng, xác nhận tài khoản Discord của người yêu cầu và đúng server. SQLite lưu lượt điểm danh, tiến độ quest và thời gian Voice theo ID. Thử quy trình trên bản sao trước. Khi được phép xử lý, dừng dịch vụ, dùng một giao dịch SQLite có tham số để xóa các hàng khớp cả guild_id và user_id ở quest_exchanges, daily_quests và checkins. Kiểm tra cả ba bảng trả về 0 hàng cho cặp ID đó trước khi commit. Bật lại dịch vụ, ghi ngày xử lý vào sổ vận hành hạn chế truy cập. Khi phục hồi backup cũ, áp dụng lại yêu cầu xóa trước khi bật bot. Lead và Ops điền người tiếp nhận, thời hạn lưu dữ liệu và vòng đời bản sao trước khi chạy chính thức.

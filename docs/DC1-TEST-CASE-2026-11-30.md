@@ -1,5 +1,7 @@
 # MarStreak DC1 · Test Case nghiệm thu Lab
 
+[Bổ sung ngày 26/12 · Đổi nhiệm vụ, hai tài khoản, tải và khôi phục](QA-2026-12-26.md)
+
 Kiểm thử nội bộ ngày 30/11/2026 trên Discord Lab bằng tài khoản thành viên thường. Bộ nhiệm vụ của lượt thử gồm Voice 2 phút, Reaction và `/coinflip` của Wheat. Ảnh được chụp từ giao diện Discord và cắt để giữ nội dung liên quan. Thông báo hoàn thành qua DM được tắt. Thành viên mở `/quests` hoặc bấm **Xem tiến độ mới** để xem kết quả.
 
 ## Kiểm thử nội bộ trên Discord Lab

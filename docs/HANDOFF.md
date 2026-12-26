@@ -1,5 +1,7 @@
 # Bàn giao MarStreak
 
+[Bản cập nhật tháng 12](QA-2026-12-26.md) · [Quy tắc giao và đổi](DAILY-POOL.md) · [Chỉ số Product](ANALYTICS.md)
+
 ## Tổng quan
 
 Thành viên gọi `/checkin` một lần để ghi điểm danh và nhận ba nhiệm vụ. Bot gửi thẻ xác nhận kèm chuỗi ngày, rồi gửi bảng nhiệm vụ ngay sau đó; hai phản hồi chỉ người gọi thấy. Dùng `/quests` hoặc nút **Xem tiến độ mới** để xem lại. Gọi lại cùng ngày hoặc khởi động lại bot vẫn giữ bộ đã giao và tiến độ.

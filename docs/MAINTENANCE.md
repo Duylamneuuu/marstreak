@@ -15,7 +15,7 @@ Dùng ứng dụng Discord của Lab và SQLite riêng khi thử thay đổi. Xe
 
 [Handler lệnh](../src/daily-interaction.js) lấy ngày từ `interaction.createdTimestamp` và ghi điểm danh trước khi chờ thông tin kênh hoặc bot nguồn. [Kho SQLite](../src/checkins.js) giữ duy nhất một lượt theo server, thành viên và ngày. Khi giao việc, bot kiểm tra ngày sau khi lấy khóa ghi và đặt `assigned_at` theo thời điểm giao. Lệnh tới trước reset có thể giữ chuỗi ngày cũ dù bot trả lời sau reset. Thành viên dùng `/checkin` cho ngày mới. [Regression ranh giới ngày](../test/daily-interaction.test.js)
 
-Nút **Cách làm nhiệm vụ** trả hướng dẫn riêng, không đọc hoặc ghi SQLite, không giao nhiệm vụ và không tra cứu bot nguồn. Nút **Xem tiến độ mới** tiếp tục dùng luồng `/quests` để lấy trạng thái hiện tại. Khi đổi nội dung trợ giúp, giữ giới hạn độ dài embed và kiểm tra cùng các nút trong [test hiển thị](../test/quest-visual.test.js).
+Nút **Cách làm nhiệm vụ** trả hướng dẫn riêng, chỉ đọc bộ hiện tại trong SQLite khi bot đang kết nối, không giao nhiệm vụ và không tra cứu bot nguồn. Nút **Xem tiến độ mới** tiếp tục dùng luồng `/quests` để lấy trạng thái hiện tại. Khi đổi nội dung trợ giúp, giữ giới hạn độ dài embed và kiểm tra cùng các nút trong [test hiển thị](../test/quest-visual.test.js).
 
 ## Thêm nhiệm vụ mới
 
@@ -25,7 +25,7 @@ Nếu lệnh có trong [danh sách bot ngoài](FEATURES.md#nhiệm-vụ-từ-bot
 
 1. Cài đúng app Wheat trong server thử. Dùng quyền thành viên thường để chọn lệnh tại kênh đích và thử phản hồi công khai.
 2. Điền ID kênh chữ vào `LAB_WHEAT_COINFLIP_CHANNEL_ID` trong `.env`, rồi thêm `wheat-coinflip`. Với bộ ba Voice, Reaction và Community, dòng cấu hình sẽ là `LAB_QUEST_POOL=voice,reaction,community,wheat-coinflip`.
-3. Khởi động lại cùng SQLite. Dùng một tài khoản chưa nhận bộ hôm nay hoặc SQLite thử riêng để xem lượt giao mới. Nếu cần chắc chắn quest mới xuất hiện, cấu hình đúng ba quest khả dụng trong lượt thử riêng đó. Bộ đã giao giữ nguyên trong ngày.
+3. Khởi động lại cùng SQLite. Dùng một tài khoản chưa nhận bộ hôm nay hoặc SQLite thử riêng để xem lượt giao mới. Nếu cần chắc chắn quest mới xuất hiện, cấu hình đúng ba quest từ ba nhóm khả dụng trong lượt thử riêng đó. Bộ đã giao giữ nguyên trong ngày.
 
 ### Đăng ký lệnh bot chưa hỗ trợ
 
