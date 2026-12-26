@@ -1,3 +1,4 @@
+import { handleQuestion, isQuestion } from './questions.js';
 import { streakReply } from './streak.js';
 import { MessageFlags } from 'discord.js';
 import { makeCheckInReply } from './checkin-reply.js';
@@ -8,10 +9,13 @@ function displayDay(day) {
 }
 
 export function createDailyInteractionHandler({
-  config, store, pool, voice, isOnline, commandMention, readSourceBots, readReactionTarget, canReply,
+  config, store, pool, voice, isOnline, commandMention, readSourceBots, readReactionTarget, canReply, notify,
 }) {
   return async interaction => {
     if (interaction.guildId !== config.guildId) return;
+    if (config.questions && isQuestion(interaction)) {
+      return handleQuestion(interaction, {config, store, isOnline, notify});
+    }
     const contextFor = at => interaction.inCachedGuild() ? {
       channels: interaction.guild.channels.cache, emojis: interaction.guild.emojis?.cache, member: interaction.member,
       botMember: interaction.guild.members.me, at,
@@ -99,7 +103,7 @@ export function createDailyInteractionHandler({
       let notice;
       if (swap) {
         const kind = interaction.values[0];
-        const changed = store.exchange(guildId, userId, day, kind, rows => pool.replacement(context, rows, kind));
+        const changed = store.exchange(guildId, userId, day, kind, rows => pool.replacement(context, rows, kind, store.history(guildId,userId,day)));
         notice = changed ? 'Đã đổi **' + pool.name(kind) + '**. Việc mới ở cuối bảng.'
           : 'Chưa đổi được. Việc đã xong, lượt đổi đã dùng hoặc chưa có việc phù hợp để thay.';
       }
@@ -107,6 +111,7 @@ export function createDailyInteractionHandler({
       const quests = store.questsAfterCheckIn(guildId, userId, grantTime, eligible, () => new Date());
       if (day !== store.currentDay()) return await interaction.editReply(resetReply());
       const board = await makeQuestBoard(quests, {
+        day, owner: config.questions ? userId : undefined,
         notice, swapDay: pool.replacement && !store.exchanged(guildId,userId,day) ? day : undefined,
         pool, context, voiceSeconds: config.voiceSeconds, resetTime: config.resetTime,
         checkInCommand: commandMention('checkin'),

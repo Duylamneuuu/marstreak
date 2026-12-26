@@ -14,6 +14,7 @@ import { createNativeQuests } from './native-quests.js';
 import { createPollQuest } from './poll-quest.js';
 import { createLabCommandQuests } from './integrations/lab-command-quests.js';
 
+import { questionQuests } from './questions.js';
 import { memberQuests } from './member-quests.js';
 const commands = [
   new SlashCommandBuilder().setName('streak').setDescription('Xem chuỗi điểm danh và lịch 7 ngày của bạn.'),
@@ -28,7 +29,7 @@ function errorLabel(error) {
 async function start(config) {
   const commandIds = new Map();
   const commandQuests = createLabCommandQuests(config);
-  const definitions = [...createNativeQuests(config), ...memberQuests(config), createPollQuest(config.pollTarget, config.resetTime), ...commandQuests];
+  const definitions = [...createNativeQuests(config), ...memberQuests(config), createPollQuest(config.pollTarget, config.resetTime), ...commandQuests, ...(config.questions ? questionQuests : [])];
   const pool = createQuestPool(definitions, config.questKinds);
   pool.validateGroups();
   const enabled = enabledQuestKinds(config.questKinds);
@@ -161,7 +162,7 @@ async function start(config) {
   });
 
   client.on(Events.InteractionCreate, handle('Lỗi lệnh DC1', createDailyInteractionHandler({
-    config, store, pool, voice, commandMention, readSourceBots, canReply,
+    config, store, pool, voice, commandMention, readSourceBots, canReply, notify,
     readReactionTarget: enabled.includes('reaction') ? readReactionTarget : undefined,
     isOnline: () => online && !stopping,
   })));

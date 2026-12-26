@@ -20,6 +20,11 @@ export function readConfig(env = process.env, warn = console.warn) {
   const completionDm = env.QUEST_COMPLETION_DM?.trim().toLowerCase() || 'false';
   const questKinds = env.LAB_QUEST_POOL ?? (env.LAB_CHAT_CHANNEL_ID?.trim() ? defaultPool : defaultPool.replace('chat,reply,', ''));
   const enabled = enabledQuestKinds(questKinds);
+  const questions = enabled.some(k => ['choice','quiz'].includes(k));
+  if (questions && (env.LAB_QUESTION_TRIAL !== 'true' || env.LAB_TRIAL_GUILD_ID !== guildId ||
+      !/^data\/trial-[a-z0-9-]+\.sqlite$/i.test(env.CHECKIN_DB_PATH ?? ''))) {
+    throw new Error('Chỉ thử câu hỏi với LAB_QUESTION_TRIAL=true, LAB_TRIAL_GUILD_ID khớp server thử và SQLite riêng trial-*.sqlite.');
+  }
   if (!token) throw new Error('Điền DISCORD_TOKEN trong .env.');
   if (!snowflake.test(appId ?? '')) throw new Error('DISCORD_APPLICATION_ID không hợp lệ.');
   if (!snowflake.test(guildId ?? '')) throw new Error('DISCORD_GUILD_ID không hợp lệ.');
@@ -71,7 +76,7 @@ export function readConfig(env = process.env, warn = console.warn) {
   }, { reactionUnavailable: true });
 
   return {
-    token, appId, guildId, resetTime, questKinds, ...voice, ...reaction,
+    token, appId, guildId, resetTime, questKinds, questions, ...voice, ...reaction,
     chatId: questSetting(['chat','reply'], required => required || env.LAB_CHAT_CHANNEL_ID?.trim() ? id('LAB_CHAT_CHANNEL_ID') : undefined),
     forumId: questSetting(['forum'], required => required || env.LAB_FORUM_CHANNEL_ID?.trim() ? id('LAB_FORUM_CHANNEL_ID') : undefined),
     completionDm: completionDm === 'true',

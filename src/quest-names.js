@@ -1,4 +1,6 @@
 export const questNames = {
+  choice: { name: 'Chọn hôm nay', shortLabel: 'CHỌN HÔM NAY' },
+  quiz: { name: 'Đố vui Marketing', shortLabel: 'ĐỐ VUI MARKETING' },
   chat: { name: 'Góp chuyện', shortLabel: 'GÓP CHUYỆN' },
   reply: { name: 'Trả lời một bạn', shortLabel: 'TRẢ LỜI MỘT BẠN' },
   forum: { name: 'Thả emoji vào bài viết', shortLabel: 'GHÉ DIỄN ĐÀN' },

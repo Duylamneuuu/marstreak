@@ -1,4 +1,5 @@
 import { ActionRowBuilder, StringSelectMenuBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder } from 'discord.js';
+import { questionRow } from './questions.js';
 import { dailyQuestCount } from './quest-pool.js';
 import { questVisual } from './quest-visual.js';
 
@@ -43,7 +44,7 @@ const progressCopy = [
   'Xong cả ba việc rồi! Mai ghé Ổ Wủy tiếp nha ✨',
 ];
 
-export async function makeQuestBoard(quests, { pool, context, voiceSeconds, resetTime, checkInCommand, swapDay, notice }) {
+export async function makeQuestBoard(quests, { pool, context, voiceSeconds, resetTime, checkInCommand, swapDay, notice, day, owner }) {
   if (!quests?.length) {
     return {
       content: Array.isArray(quests) ? 'Đã điểm danh. Wủy đang chờ đủ ba việc bạn có thể làm. Bạn mở lại `/quests` sau nha.' : 'Wủy Con chưa điểm danh hôm nay. Dùng ' + checkInCommand + ' để giữ chuỗi và nhận ba nhiệm vụ nha.',
@@ -69,6 +70,8 @@ export async function makeQuestBoard(quests, { pool, context, voiceSeconds, rese
   ].join('\n');
 
   const components = questActions();
+  const questions = questionRow(quests,day,owner);
+  if (questions) components.unshift(questions);
   if (swapDay && done < dailyQuestCount) {
     components.push(new ActionRowBuilder().addComponents(new StringSelectMenuBuilder()
       .setCustomId(swapPrefix + swapDay)

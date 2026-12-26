@@ -1,5 +1,7 @@
 # MarStreak · DC1
 
+**Nhánh thử nghiệm** · [Daily Choice và Marketing Quiz trên Lab](docs/LAB-QUESTIONS.md). Hai nhiệm vụ này mặc định tắt. Bản bàn giao bên dưới vẫn dùng cấu hình cũ.
+
 [Hướng dẫn từng nhiệm vụ và cách xem chuỗi bằng `/streak`](docs/DAILY-POOL.md)
 
 MarStreak giúp thành viên MarWuy điểm danh và tham gia hoạt động trên Discord. `/checkin` ghi ngày điểm danh, tính chuỗi ngày liên tiếp và giao ba nhiệm vụ. `/quests` mở lại hướng dẫn và tiến độ của người gọi. Mặc định bot ghi tiến độ im lặng. Người vận hành có thể bật một tin riêng khi thành viên đạt 3/3.

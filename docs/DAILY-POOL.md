@@ -1,5 +1,7 @@
 # Ba nhiệm vụ mỗi ngày
 
+[Cách thử hai nhiệm vụ bằng nút bấm](LAB-QUESTIONS.md) · Quy tắc bên dưới áp dụng khi không bật bản thử.
+
 Gõ `/checkin`, chọn đúng ứng dụng MarStreak rồi nhấn Enter hoặc nút gửi. Bấm tên kênh trong từng nhiệm vụ để mở đúng nơi. Bấm **Xem tiến độ mới** sau khi làm xong. Nếu mất bảng, gõ `/quests`. Nút **🔥 Xem chuỗi** hoặc `/streak` mở lịch riêng 7 ngày và không tạo lượt điểm danh.
 
 | Hoạt động | Cách làm |
